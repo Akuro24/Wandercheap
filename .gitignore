@@ -1,6 +1,6 @@
 # Environment — NEVER commit this
 .env
-.md
+
 # Database — contains real user data
 database/wandercheap.db
 database/*.db

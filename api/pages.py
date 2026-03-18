@@ -119,3 +119,10 @@ def robots():
         f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {BASE_URL}/sitemap.xml\n",
         mimetype='text/plain'
     )
+
+@pages_bp.route('/admin')
+@pages_bp.route('/admin/')
+def admin_panel():
+    return send_from_directory(
+        os.path.join(STATIC(), 'admin'), 'index.html'
+    )

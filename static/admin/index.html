@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderCheap Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* ── Reset & tokens ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --nav:#012A4A;--nav2:#013A63;--coral:#FF4757;--sun:#FFD166;
+  --seafoam:#06D6A0;--lagoon:#48CAE4;--ocean:#0096C7;
+  --ink:#0A1628;--slate:#1E3A5F;--smoke:#6B8CAE;
+  --bg:#F0F7FF;--surface:#fff;--surface2:#E8F4FD;
+  --border:#C5DFF0;--danger:#E53E3E;--warn:#D97706;--ok:#059669;
+  --r:8px;--r2:12px;
+  --shadow:0 2px 12px rgba(10,22,40,.08);
+  --shadow2:0 8px 32px rgba(10,22,40,.14);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--slate);font-size:14px;line-height:1.5}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+
+/* ── Layout ── */
+.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+
+/* ── Sidebar ── */
+.sidebar{background:var(--nav);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sb-logo{padding:1.4rem 1.2rem;border-bottom:1px solid rgba(255,255,255,.06);flex-shrink:0}
+.sb-logo-text{font-size:1.3rem;font-weight:700;color:var(--sun);letter-spacing:-.02em}
+.sb-logo-text span{color:#fff;font-style:italic;font-weight:300}
+.sb-logo small{display:block;font-size:.55rem;color:rgba(255,209,102,.35);letter-spacing:.2em;text-transform:uppercase;margin-top:-2px}
+.sb-nav{padding:.8rem 0;flex:1}
+.sb-section{padding:.4rem 1.2rem .2rem;font-size:.62rem;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:.15em;font-weight:600;margin-top:.4rem}
+.sb-link{display:flex;align-items:center;gap:.7rem;padding:.65rem 1.2rem;color:rgba(255,255,255,.6);font-size:.82rem;font-weight:500;transition:all .15s;cursor:pointer;border-left:3px solid transparent;position:relative}
+.sb-link:hover{color:#fff;background:rgba(255,255,255,.05);border-left-color:rgba(255,255,255,.2)}
+.sb-link.active{color:#fff;background:rgba(255,255,255,.08);border-left-color:var(--sun)}
+.sb-link .ico{font-size:1rem;width:20px;text-align:center;flex-shrink:0}
+.sb-badge{margin-left:auto;background:var(--coral);color:#fff;font-size:.6rem;padding:1px 6px;border-radius:10px;font-weight:700}
+.sb-user{padding:1rem 1.2rem;border-top:1px solid rgba(255,255,255,.06);flex-shrink:0}
+.sb-user-info{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.sb-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--coral),#FF6B35);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.78rem;font-weight:700;flex-shrink:0}
+.sb-username{color:rgba(255,255,255,.8);font-size:.82rem;font-weight:500}
+.sb-role{color:rgba(255,255,255,.35);font-size:.68rem}
+.btn-logout{width:100%;padding:7px;background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.25);color:rgba(255,255,255,.6);border-radius:var(--r);font-size:.78rem;transition:all .15s}
+.btn-logout:hover{background:rgba(255,71,87,.22);color:#fff}
+
+/* ── Main ── */
+.main{display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:.85rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:var(--shadow)}
+.topbar-title{font-size:1.05rem;font-weight:700;color:var(--ink)}
+.topbar-right{display:flex;align-items:center;gap:.8rem}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(5,150,105,.15)}
+.topbar-site{font-size:.78rem;color:var(--smoke)}
+.topbar-site a{color:var(--ocean);font-weight:500}
+.content{flex:1;padding:2rem}
+
+/* ── Panels ── */
+.panel{display:none}
+.panel.active{display:block}
+
+/* ── Login screen ── */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--nav),var(--nav2))}
+.login-box{background:#fff;border-radius:var(--r2);padding:2.5rem;width:100%;max-width:380px;box-shadow:var(--shadow2)}
+.login-logo{text-align:center;margin-bottom:2rem}
+.login-logo .lg{font-size:1.8rem;font-weight:700;color:var(--nav)}
+.login-logo .lg span{font-style:italic;color:var(--coral)}
+.login-logo p{font-size:.78rem;color:var(--smoke);margin-top:.2rem}
+.form-field{margin-bottom:1.1rem}
+.form-field label{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--smoke);margin-bottom:.3rem}
+.form-field input,.form-field textarea,.form-field select{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--r);font-size:.88rem;color:var(--ink);background:var(--bg);transition:border-color .2s}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{outline:none;border-color:var(--ocean)}
+.form-field textarea{resize:vertical;min-height:100px}
+.login-error{background:#FEF2F2;border:1px solid #FECACA;color:var(--danger);padding:.75rem 1rem;border-radius:var(--r);font-size:.82rem;margin-bottom:1rem;display:none}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:8px 18px;border-radius:var(--r);font-size:.8rem;font-weight:600;border:none;cursor:pointer;transition:all .2s;white-space:nowrap}
+.btn-primary{background:var(--coral);color:#fff}
+.btn-primary:hover{background:#E03545;transform:translateY(-1px)}
+.btn-ocean{background:var(--ocean);color:#fff}
+.btn-ocean:hover{background:#007FAD}
+.btn-ghost{background:transparent;color:var(--slate);border:1.5px solid var(--border)}
+.btn-ghost:hover{border-color:var(--ocean);color:var(--ocean)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{background:#C53030}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-sm{padding:5px 12px;font-size:.74rem}
+.btn-full{width:100%;justify-content:center;padding:11px}
+.btn-icon{padding:6px 8px;background:transparent;border:1.5px solid var(--border);border-radius:var(--r);color:var(--smoke);transition:all .15s}
+.btn-icon:hover{border-color:var(--coral);color:var(--coral)}
+
+/* ── Cards & Stats ── */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:2rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.3rem 1.4rem;transition:box-shadow .2s}
+.stat-card:hover{box-shadow:var(--shadow)}
+.stat-label{font-size:.7rem;color:var(--smoke);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:.4rem}
+.stat-value{font-size:2rem;font-weight:800;color:var(--ink);line-height:1.1}
+.stat-sub{font-size:.72rem;color:var(--smoke);margin-top:.2rem}
+.stat-card.coral .stat-value{color:var(--coral)}
+.stat-card.ocean .stat-value{color:var(--ocean)}
+.stat-card.green .stat-value{color:var(--ok)}
+.stat-card.warn  .stat-value{color:var(--warn)}
+
+/* ── Tables ── */
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.table-head{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.3rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:.6rem}
+.table-head h3{font-size:.95rem;font-weight:700;color:var(--ink)}
+.table-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:9px 14px;background:var(--bg);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--smoke);font-weight:700;border-bottom:1px solid var(--border)}
+td{padding:10px 14px;border-bottom:1px solid var(--bg);color:var(--slate);font-size:.82rem;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg)}
+.cell-actions{display:flex;gap:.3rem}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.badge-pub{background:#D1FAE5;color:#065F46}
+.badge-draft{background:#FEF3C7;color:#92400E}
+.badge-cat{background:var(--surface2);color:var(--smoke)}
+
+/* ── Search/filter bar ── */
+.filter-bar{display:flex;gap:.6rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.filter-bar input,.filter-bar select{padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--r);font-size:.82rem;background:var(--surface);color:var(--ink);min-width:160px}
+.filter-bar input:focus,.filter-bar select:focus{outline:none;border-color:var(--ocean)}
+
+/* ── Modal ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,22,40,.5);z-index:100;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--r2);width:100%;max-width:680px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow2)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:1}
+.modal-head h3{font-size:1rem;font-weight:700;color:var(--ink)}
+.modal-body{padding:1.5rem}
+.modal-foot{display:flex;justify-content:flex-end;gap:.6rem;padding:1rem 1.5rem;border-top:1px solid var(--border)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem}
+
+/* ── Chart ── */
+.chart-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.3rem;margin-bottom:1.5rem}
+.chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.chart-head h3{font-size:.95rem;font-weight:700;color:var(--ink)}
+.bar-chart{display:flex;align-items:flex-end;gap:3px;height:80px}
+.bar{background:linear-gradient(to top,var(--ocean),var(--lagoon));border-radius:3px 3px 0 0;flex:1;min-width:4px;transition:opacity .2s;position:relative}
+.bar:hover{opacity:.8}
+.bar-label{font-size:.55rem;color:var(--smoke);text-align:center;margin-top:3px;white-space:nowrap;overflow:hidden}
+
+/* ── Rich text editor ── */
+.editor-toolbar{display:flex;gap:.3rem;flex-wrap:wrap;padding:.5rem;background:var(--bg);border:1.5px solid var(--border);border-bottom:none;border-radius:var(--r) var(--r) 0 0}
+.editor-btn{padding:4px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface);font-size:.78rem;cursor:pointer;color:var(--slate);transition:all .15s}
+.editor-btn:hover{background:var(--surface2);border-color:var(--ocean)}
+#post-body{border-radius:0 0 var(--r) var(--r)!important;min-height:220px;font-family:'Georgia',serif;font-size:.95rem;line-height:1.8}
+
+/* ── Toast ── */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--ink);color:#fff;padding:12px 20px;border-radius:var(--r);font-size:.82rem;box-shadow:var(--shadow2);border-left:3px solid var(--lagoon);opacity:0;transition:opacity .3s;z-index:999;pointer-events:none}
+.toast.show{opacity:1}
+
+/* ── Loading ── */
+.loading{text-align:center;padding:3rem;color:var(--smoke)}
+.spinner{display:inline-block;width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--ocean);border-radius:50%;animation:spin .7s linear infinite;margin-bottom:.5rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Empty state ── */
+.empty{text-align:center;padding:3rem;color:var(--smoke)}
+.empty-icon{font-size:2.5rem;margin-bottom:.5rem}
+.empty p{font-size:.88rem}
+
+/* ── Analytics chart ── */
+.top-pages{display:flex;flex-direction:column;gap:.5rem}
+.tp-row{display:flex;align-items:center;gap:.8rem}
+.tp-bar-wrap{flex:1;background:var(--bg);border-radius:4px;height:6px;overflow:hidden}
+.tp-bar{height:100%;background:linear-gradient(90deg,var(--ocean),var(--lagoon));border-radius:4px;transition:width .5s}
+.tp-path{font-size:.78rem;color:var(--ink);width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tp-count{font-size:.78rem;color:var(--smoke);min-width:40px;text-align:right}
+
+/* ── GitHub / Deploy info ── */
+.deploy-box{background:var(--ink);border-radius:var(--r2);padding:1.5rem;color:rgba(255,255,255,.7);margin-bottom:1.5rem}
+.deploy-box h3{color:var(--sun);font-size:.9rem;margin-bottom:.8rem}
+.deploy-step{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.8rem;font-size:.82rem;line-height:1.6}
+.deploy-step .num{background:var(--coral);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;flex-shrink:0;margin-top:2px}
+.code-block{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:.6rem 1rem;font-family:monospace;font-size:.78rem;color:var(--lagoon);margin:.4rem 0}
+
+/* ── Responsive ── */
+@media(max-width:768px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .form-row,.form-row-3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN SCREEN ══════════════════════════════════ -->
+<div id="login-screen" class="login-wrap">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="lg">Wander<span>Cheap</span></div>
+      <p>Admin Dashboard</p>
+    </div>
+    <div class="login-error" id="login-error"></div>
+    <div class="form-field">
+      <label>Username</label>
+      <input id="login-user" type="text" placeholder="admin" autocomplete="username">
+    </div>
+    <div class="form-field">
+      <label>Password</label>
+      <input id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary btn-full" onclick="doLogin()">Sign In →</button>
+    <p style="text-align:center;font-size:.72rem;color:var(--smoke);margin-top:1rem">
+      First time? Run <code style="background:var(--bg);padding:2px 6px;border-radius:4px">python setup_admin.py</code>
+    </p>
+  </div>
+</div>
+
+<!-- ══ ADMIN LAYOUT ══════════════════════════════════ -->
+<div id="admin-layout" class="layout" style="display:none">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-text">Wander<span>Cheap</span></div>
+      <small>Admin Panel</small>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-section">Overview</div>
+      <div class="sb-link active" onclick="showPanel('dashboard')"><span class="ico">📊</span>Dashboard</div>
+
+      <div class="sb-section">Content</div>
+      <div class="sb-link" onclick="showPanel('posts')"><span class="ico">✍️</span>Blog Posts</div>
+      <div class="sb-link" onclick="showPanel('destinations')"><span class="ico">🌍</span>Destinations</div>
+      <div class="sb-link" onclick="showPanel('gear')"><span class="ico">🎒</span>Gear Items</div>
+
+      <div class="sb-section">Audience</div>
+      <div class="sb-link" onclick="showPanel('subscribers')"><span class="ico">📧</span>Subscribers</div>
+      <div class="sb-link" onclick="showPanel('messages')">
+        <span class="ico">💬</span>Messages
+        <span class="sb-badge" id="msg-badge" style="display:none">0</span>
+      </div>
+
+      <div class="sb-section">Site</div>
+      <div class="sb-link" onclick="showPanel('analytics')"><span class="ico">📈</span>Analytics</div>
+      <div class="sb-link" onclick="showPanel('settings')"><span class="ico">⚙️</span>Settings</div>
+      <div class="sb-link" onclick="showPanel('deploy')"><span class="ico">🚀</span>Deploy Guide</div>
+    </nav>
+    <div class="sb-user">
+      <div class="sb-user-info">
+        <div class="sb-avatar" id="sb-avatar">B</div>
+        <div><div class="sb-username" id="sb-username">Admin</div><div class="sb-role">Administrator</div></div>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">Sign out</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-right">
+        <div class="status-dot" title="Server online"></div>
+        <span class="topbar-site">🌐 <a href="/" target="_blank">View site →</a></span>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ════ DASHBOARD ════ -->
+      <div class="panel active" id="panel-dashboard">
+        <div class="stat-grid" id="dash-stats">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-head">
+            <h3>Page Views — Last 30 Days</h3>
+            <span id="dash-total-views" style="font-size:.82rem;color:var(--smoke)"></span>
+          </div>
+          <div class="bar-chart" id="dash-chart"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+          <div class="table-wrap">
+            <div class="table-head"><h3>Top Posts</h3></div>
+            <table><thead><tr><th>Post</th><th>Views</th></tr></thead>
+            <tbody id="dash-top-posts"><tr><td colspan="2" class="loading">Loading…</td></tr></tbody></table>
+          </div>
+          <div class="table-wrap">
+            <div class="table-head"><h3>Top Pages</h3></div>
+            <div style="padding:1rem" id="dash-top-pages"><div class="loading">Loading…</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ POSTS ════ -->
+      <div class="panel" id="panel-posts">
+        <div class="filter-bar">
+          <input id="post-search" placeholder="Search posts…" oninput="loadPosts()">
+          <select id="post-status" onchange="loadPosts()">
+            <option value="all">All status</option>
+            <option value="published">Published</option>
+            <option value="draft">Drafts</option>
+          </select>
+          <select id="post-cat" onchange="loadPosts()">
+            <option value="">All categories</option>
+            <option value="budget">Budget</option>
+            <option value="flights">Flights</option>
+            <option value="city">City</option>
+            <option value="gear">Gear</option>
+            <option value="tips">Tips</option>
+          </select>
+          <button class="btn btn-primary" onclick="openPostModal()">+ New Post</button>
+        </div>
+        <div class="table-wrap">
+          <div class="table-head">
+            <h3>Blog Posts</h3>
+            <span id="post-count" style="font-size:.78rem;color:var(--smoke)"></span>
+          </div>
+          <table>
+            <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Views</th><th>Date</th><th></th></tr></thead>
+            <tbody id="posts-tbody"><tr><td colspan="6" class="loading">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ════ DESTINATIONS ════ -->
+      <div class="panel" id="panel-destinations">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:1rem">
+          <button class="btn btn-primary" onclick="openDestModal()">+ Add Destination</button>
+        </div>
+        <div class="table-wrap">
+          <div class="table-head"><h3>Destinations</h3></div>
+          <table>
+            <thead><tr><th>Flag</th><th>Name</th><th>Region</th><th>Budget/day</th><th>Guides</th><th>Featured</th><th></th></tr></thead>
+            <tbody id="dest-tbody"><tr><td colspan="7" class="loading">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ════ GEAR ════ -->
+      <div class="panel" id="panel-gear">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:1rem">
+          <button class="btn btn-primary" onclick="openGearModal()">+ Add Gear Item</button>
+        </div>
+        <div class="table-wrap">
+          <div class="table-head"><h3>Gear & Resources</h3></div>
+          <table>
+            <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Rating</th><th>Badge</th><th>Active</th><th></th></tr></thead>
+            <tbody id="gear-tbody"><tr><td colspan="7" class="loading">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ════ SUBSCRIBERS ════ -->
+      <div class="panel" id="panel-subscribers">
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:1.5rem" id="sub-stats"></div>
+        <div class="table-wrap">
+          <div class="table-head">
+            <h3>Email Subscribers</h3>
+            <div class="table-actions">
+              <button class="btn btn-ghost btn-sm" onclick="exportSubscribers()">⬇ Export CSV</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Email</th><th>Name</th><th>Source</th><th>Date</th><th></th></tr></thead>
+            <tbody id="subs-tbody"><tr><td colspan="5" class="loading">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ════ MESSAGES ════ -->
+      <div class="panel" id="panel-messages">
+        <div class="filter-bar">
+          <select id="msg-filter" onchange="loadMessages()">
+            <option value="">All messages</option>
+            <option value="unread">Unread only</option>
+          </select>
+        </div>
+        <div id="messages-list"><div class="loading">Loading…</div></div>
+      </div>
+
+      <!-- ════ ANALYTICS ════ -->
+      <div class="panel" id="panel-analytics">
+        <div class="filter-bar">
+          <select id="analytics-days" onchange="loadAnalytics()">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+        </div>
+        <div class="stat-grid" id="analytics-stats"></div>
+        <div class="chart-wrap">
+          <div class="chart-head"><h3>Daily Views</h3></div>
+          <div class="bar-chart" id="analytics-chart"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem">
+          <div class="chart-wrap">
+            <div class="chart-head"><h3>Top Pages</h3></div>
+            <div id="analytics-pages" class="top-pages"></div>
+          </div>
+          <div class="table-wrap">
+            <div class="table-head"><h3>Top Posts by Views</h3></div>
+            <table><thead><tr><th>Post</th><th>Views</th></tr></thead>
+            <tbody id="analytics-posts"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ SETTINGS ════ -->
+      <div class="panel" id="panel-settings">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+          <!-- Change credentials -->
+          <div class="table-wrap">
+            <div class="table-head"><h3>🔐 Change Login Credentials</h3></div>
+            <div style="padding:1.2rem">
+              <div class="form-field"><label>New Username</label><input id="cred-user" type="text" placeholder="brandon"></div>
+              <div class="form-field"><label>New Password</label><input id="cred-pass" type="password" placeholder="Min 8 characters"></div>
+              <div class="form-field"><label>Confirm Password</label><input id="cred-pass2" type="password" placeholder="Repeat password"></div>
+              <button class="btn btn-primary" onclick="saveCredentials()">Update Credentials</button>
+            </div>
+          </div>
+          <!-- API keys -->
+          <div class="table-wrap">
+            <div class="table-head"><h3>🔑 API Keys & Settings</h3></div>
+            <div style="padding:1.2rem" id="settings-keys-form">
+              <div class="loading"><div class="spinner"></div></div>
+            </div>
+          </div>
+        </div>
+        <!-- DB Backup & utils -->
+        <div class="table-wrap" style="margin-top:1.5rem">
+          <div class="table-head"><h3>🛠 Site Utilities</h3></div>
+          <div style="padding:1.2rem;display:flex;gap:.8rem;flex-wrap:wrap">
+            <button class="btn btn-ghost" onclick="backupDB()">⬇ Download DB Backup</button>
+            <button class="btn btn-ghost" onclick="clearCache()">🗑 Clear Flight Cache</button>
+            <button class="btn btn-ghost" onclick="checkHealth()">💚 Health Check</button>
+          </div>
+          <div id="health-result" style="padding:0 1.2rem 1.2rem;font-size:.82rem;color:var(--smoke)"></div>
+        </div>
+      </div>
+
+      <!-- ════ DEPLOY GUIDE ════ -->
+      <div class="panel" id="panel-deploy">
+        <div class="deploy-box">
+          <h3>🚀 How to Deploy WanderCheap + Update Your Blog</h3>
+
+          <div class="deploy-step">
+            <div class="num">1</div>
+            <div><strong style="color:#fff">Push to GitHub</strong><br>
+            Your code already lives on GitHub. Every time you update content via this dashboard, the data goes into the SQLite database — no new push needed for posts/destinations/gear.
+            </div>
+          </div>
+
+          <div class="deploy-step">
+            <div class="num">2</div>
+            <div><strong style="color:#fff">Deploy free on Render</strong><br>
+            Render.com has a free tier for Python web apps. Connect your GitHub repo, set:
+            <div class="code-block">Build: pip install -r requirements.txt && python database/init_db.py</div>
+            <div class="code-block">Start: gunicorn app:app --workers 2</div>
+            </div>
+          </div>
+
+          <div class="deploy-step">
+            <div class="num">3</div>
+            <div><strong style="color:#fff">Set environment variables</strong><br>
+            In your Render dashboard → Environment, add:
+            <div class="code-block">SECRET_KEY=your-long-random-secret-here<br>FLASK_ENV=production</div>
+            </div>
+          </div>
+
+          <div class="deploy-step">
+            <div class="num">4</div>
+            <div><strong style="color:#fff">Create your admin account</strong><br>
+            SSH into your server (or use Render shell) and run:
+            <div class="code-block">python setup_admin.py</div>
+            Then visit <code style="color:var(--lagoon)">yoursite.com/admin</code>
+            </div>
+          </div>
+
+          <div class="deploy-step">
+            <div class="num">5</div>
+            <div><strong style="color:#fff">Writing new blog posts</strong><br>
+            Use this dashboard → Blog Posts → New Post. Write in the editor, hit Publish. The post goes live instantly — no GitHub push, no redeploy needed. The database handles it all.
+            </div>
+          </div>
+
+          <div class="deploy-step">
+            <div class="num">6</div>
+            <div><strong style="color:#fff">Important: Persistent storage on Render</strong><br>
+            Render's free tier resets the filesystem on each deploy. Use a <strong style="color:#fff">Render Disk</strong> ($1/month) or migrate to <strong style="color:#fff">Railway</strong> (also free, keeps files) so your database persists between deploys.
+            <div class="code-block"># On Railway: just connect GitHub and deploy. Free tier included.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-head"><h3>📋 Quick Commands</h3></div>
+          <table>
+            <thead><tr><th>Task</th><th>Command</th></tr></thead>
+            <tbody>
+              <tr><td>Run locally</td><td><code>python app.py</code></td></tr>
+              <tr><td>First admin setup</td><td><code>python setup_admin.py</code></td></tr>
+              <tr><td>Reset database</td><td><code>python database/init_db.py --reset</code></td></tr>
+              <tr><td>Run in production</td><td><code>gunicorn app:app --workers 2 --bind 0.0.0.0:5000</code></td></tr>
+              <tr><td>Install deps</td><td><code>pip install -r requirements.txt</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- ════════════ MODALS ════════════ -->
+
+<!-- Post Modal -->
+<div class="modal-overlay" id="post-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="post-modal-title">New Blog Post</h3>
+      <button class="btn-icon" onclick="closeModal('post-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="post-id">
+      <div class="form-row">
+        <div class="form-field" style="grid-column:1/-1">
+          <label>Post Title *</label>
+          <input id="post-title" type="text" placeholder="e.g. Vietnam on $25 a Day">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Subtitle</label>
+          <input id="post-subtitle" type="text" placeholder="The complete honest breakdown">
+        </div>
+        <div class="form-field">
+          <label>URL Slug (auto-generated)</label>
+          <input id="post-slug" type="text" placeholder="vietnam-on-25-dollars">
+        </div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-field">
+          <label>Category</label>
+          <select id="post-category">
+            <option value="budget">Budget Guide</option>
+            <option value="flights">Flights</option>
+            <option value="city">City Guide</option>
+            <option value="gear">Gear</option>
+            <option value="tips">Tips</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Region</label>
+          <select id="post-region">
+            <option value="">No region</option>
+            <option value="asia">Asia</option>
+            <option value="europe">Europe</option>
+            <option value="americas">Americas</option>
+            <option value="africa">Africa</option>
+            <option value="caucasus">Caucasus</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Country</label>
+          <input id="post-country" type="text" placeholder="Thailand">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Daily Budget</label>
+          <input id="post-budget" type="text" placeholder="~$30/day">
+        </div>
+        <div class="form-field">
+          <label>Read Time (minutes)</label>
+          <input id="post-readmin" type="number" value="5" min="1" max="60">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Emoji</label>
+          <input id="post-emoji" type="text" value="✈️" maxlength="4" style="font-size:1.5rem;width:70px">
+        </div>
+        <div class="form-field" style="display:flex;gap:1.5rem;align-items:flex-end;padding-bottom:.2rem">
+          <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.82rem;font-weight:500;color:var(--slate);text-transform:none;letter-spacing:0">
+            <input id="post-published" type="checkbox" checked> Publish immediately
+          </label>
+          <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.82rem;font-weight:500;color:var(--slate);text-transform:none;letter-spacing:0">
+            <input id="post-featured" type="checkbox"> Featured
+          </label>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Excerpt (shown on blog listing)</label>
+        <textarea id="post-excerpt" rows="2" placeholder="One compelling sentence about what this post covers…"></textarea>
+      </div>
+      <div class="form-field">
+        <label>Post Body (HTML)</label>
+        <div class="editor-toolbar">
+          <button class="editor-btn" onclick="fmt('bold')"><b>B</b></button>
+          <button class="editor-btn" onclick="fmt('italic')"><i>I</i></button>
+          <button class="editor-btn" onclick="insertTag('h2')">H2</button>
+          <button class="editor-btn" onclick="insertTag('h3')">H3</button>
+          <button class="editor-btn" onclick="insertTag('p')">¶</button>
+          <button class="editor-btn" onclick="insertList('ul')">• List</button>
+          <button class="editor-btn" onclick="insertLink()">🔗 Link</button>
+          <button class="editor-btn" onclick="insertCallout('tip')">💡 Tip</button>
+          <button class="editor-btn" onclick="insertCallout('warning')">⚠ Warning</button>
+          <button class="editor-btn" onclick="insertCallout('cta')">📣 CTA Box</button>
+          <button class="editor-btn" onclick="insertBudgetTable()">📊 Budget Table</button>
+        </div>
+        <textarea id="post-body" class="form-field" placeholder="Write your post HTML here…"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('post-modal')">Cancel</button>
+      <button class="btn btn-ghost btn-sm" onclick="savePost(false)">Save as Draft</button>
+      <button class="btn btn-primary" onclick="savePost(true)">Publish Post</button>
+    </div>
+  </div>
+</div>
+
+<!-- Destination Modal -->
+<div class="modal-overlay" id="dest-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="dest-modal-title">Add Destination</h3>
+      <button class="btn-icon" onclick="closeModal('dest-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="dest-id">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Country Name *</label>
+          <input id="dest-name" type="text" placeholder="Vietnam">
+        </div>
+        <div class="form-field">
+          <label>Emoji Flag</label>
+          <input id="dest-emoji" type="text" value="🌍" maxlength="4" style="font-size:1.5rem;width:70px">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Region</label>
+          <select id="dest-region">
+            <option value="asia">Asia</option>
+            <option value="europe">Europe</option>
+            <option value="americas">Americas</option>
+            <option value="africa">Africa</option>
+            <option value="caucasus">Caucasus</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Country Code (ISO)</label>
+          <input id="dest-code" type="text" placeholder="VN" maxlength="2" style="text-transform:uppercase">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Daily Budget (display)</label>
+          <input id="dest-budget-text" type="text" placeholder="~$25/day">
+        </div>
+        <div class="form-field">
+          <label>Daily Budget (number, for sorting)</label>
+          <input id="dest-budget-num" type="number" placeholder="25">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Description</label>
+        <textarea id="dest-desc" rows="2" placeholder="Short description shown on destination card…"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Guide Count</label>
+          <input id="dest-guides" type="number" value="0" min="0">
+        </div>
+        <div class="form-field" style="display:flex;align-items:flex-end;padding-bottom:.3rem">
+          <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.82rem;font-weight:500;color:var(--slate);text-transform:none;letter-spacing:0">
+            <input id="dest-featured" type="checkbox"> Featured destination
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('dest-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveDestination()">Save Destination</button>
+    </div>
+  </div>
+</div>
+
+<!-- Gear Modal -->
+<div class="modal-overlay" id="gear-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="gear-modal-title">Add Gear Item</h3>
+      <button class="btn-icon" onclick="closeModal('gear-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="gear-id">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Item Name *</label>
+          <input id="gear-name" type="text" placeholder="Osprey Farpoint 40">
+        </div>
+        <div class="form-field">
+          <label>Emoji</label>
+          <input id="gear-emoji" type="text" value="🎒" maxlength="4" style="font-size:1.5rem;width:70px">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Category</label>
+          <select id="gear-category">
+            <option value="bags">Bags & Packing</option>
+            <option value="tech">Tech & Electronics</option>
+            <option value="booking">Booking Tools</option>
+            <option value="health">Health & Safety</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Price Range</label>
+          <input id="gear-price" type="text" placeholder="~$160">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Description</label>
+        <textarea id="gear-desc" rows="2" placeholder="Short honest description…"></textarea>
+      </div>
+      <div class="form-field">
+        <label>Affiliate URL</label>
+        <input id="gear-url" type="url" placeholder="https://…">
+      </div>
+      <div class="form-row-3">
+        <div class="form-field">
+          <label>Partner Name</label>
+          <input id="gear-partner" type="text" placeholder="Amazon">
+        </div>
+        <div class="form-field">
+          <label>Rating (0–5)</label>
+          <input id="gear-rating" type="number" value="4.5" min="0" max="5" step="0.5">
+        </div>
+        <div class="form-field">
+          <label>Sort Order</label>
+          <input id="gear-sort" type="number" value="99" min="0">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Badge Label</label>
+          <input id="gear-badge" type="text" placeholder="My Pick">
+        </div>
+        <div class="form-field">
+          <label>Badge Style</label>
+          <select id="gear-badge-class">
+            <option value="">None</option>
+            <option value="bp">Red (My Pick)</option>
+            <option value="bb">Green (Budget)</option>
+            <option value="bpr">Yellow (Premium)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('gear-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveGear()">Save Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════════
+   WANDERCHEAP ADMIN — JavaScript
+══════════════════════════════════════════ */
+
+const API = '';  // same origin
+
+// ── Utilities ──────────────────────────────────────────
+async function api(method, path, body) {
+  const opts = {
+    method,
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+  };
+  if (body) opts.body = JSON.stringify(body);
+  const res  = await fetch(API + path, opts);
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, data };
+}
+
+function toast(msg, type = 'ok') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.borderLeftColor = type === 'ok' ? 'var(--lagoon)' : 'var(--coral)';
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+function fmtDate(s) {
+  if (!s) return '—';
+  return new Date(s).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+}
+
+function escH(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function slugify(s) {
+  return s.toLowerCase().trim().replace(/[^\w\s-]/g,'').replace(/[\s_]+/g,'-').slice(0,80);
+}
+
+// ── Auth ───────────────────────────────────────────────
+async function checkAuth() {
+  const { data } = await api('GET', '/admin/auth/me');
+  if (data.logged_in) {
+    showAdmin(data.username);
+  }
+  // else login screen already visible
+}
+
+async function doLogin() {
+  const user = document.getElementById('login-user').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const err  = document.getElementById('login-error');
+  err.style.display = 'none';
+
+  const { ok, data } = await api('POST', '/admin/auth/login', { username: user, password: pass });
+  if (ok) {
+    showAdmin(data.username);
+  } else {
+    err.textContent = data.error || 'Login failed.';
+    err.style.display = 'block';
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('login-screen').style.display !== 'none') {
+    doLogin();
+  }
+});
+
+async function doLogout() {
+  await api('POST', '/admin/auth/logout');
+  location.reload();
+}
+
+function showAdmin(username) {
+  document.getElementById('login-screen').style.display  = 'none';
+  document.getElementById('admin-layout').style.display  = 'grid';
+  const initial = (username || 'A')[0].toUpperCase();
+  document.getElementById('sb-avatar').textContent   = initial;
+  document.getElementById('sb-username').textContent = username;
+  loadDashboard();
+  loadQuickStats();
+}
+
+// ── Panel navigation ───────────────────────────────────
+const PANEL_TITLES = {
+  dashboard:'Dashboard', posts:'Blog Posts', destinations:'Destinations',
+  gear:'Gear Items', subscribers:'Subscribers', messages:'Messages',
+  analytics:'Analytics', settings:'Settings', deploy:'Deploy Guide'
+};
+
+const PANEL_LOADERS = {
+  posts: loadPosts, destinations: loadDestinations,
+  gear: loadGear, subscribers: loadSubscribers,
+  messages: loadMessages, analytics: loadAnalytics,
+  settings: loadSettings,
+};
+
+function showPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('panel-' + name)?.classList.add('active');
+  document.querySelectorAll('.sb-link').forEach(l => {
+    if (l.textContent.trim().toLowerCase().startsWith(PANEL_TITLES[name]?.toLowerCase().split(' ')[0])) {
+      l.classList.add('active');
+    }
+  });
+  document.getElementById('topbar-title').textContent = PANEL_TITLES[name] || name;
+  PANEL_LOADERS[name]?.();
+}
+
+// ── Quick stats for sidebar badge ─────────────────────
+async function loadQuickStats() {
+  const { data } = await api('GET', '/admin/utils/stats');
+  if (data.unread_messages > 0) {
+    const b = document.getElementById('msg-badge');
+    b.textContent = data.unread_messages;
+    b.style.display = 'inline';
+  }
+}
+
+// ── DASHBOARD ─────────────────────────────────────────
+async function loadDashboard() {
+  const { data } = await api('GET', '/admin/analytics/overview?days=30');
+  const c = data.counts || {};
+
+  // Stats
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="stat-card ocean"><div class="stat-label">Published Posts</div><div class="stat-value">${c.published_posts||0}</div><div class="stat-sub">${c.draft_posts||0} drafts</div></div>
+    <div class="stat-card coral"><div class="stat-label">Subscribers</div><div class="stat-value">${c.subscribers||0}</div><div class="stat-sub">+${data.recent_subs||0} this week</div></div>
+    <div class="stat-card green"><div class="stat-label">Page Views</div><div class="stat-value">${(data.page_views?.total||0).toLocaleString()}</div><div class="stat-sub">Last 30 days</div></div>
+    <div class="stat-card warn"><div class="stat-label">Unread Messages</div><div class="stat-value">${c.unread_messages||0}</div><div class="stat-sub">+${data.recent_msgs||0} this week</div></div>
+    <div class="stat-card"><div class="stat-label">Destinations</div><div class="stat-value">${c.destinations||0}</div></div>
+    <div class="stat-card"><div class="stat-label">Gear Items</div><div class="stat-value">${c.gear_items||0}</div></div>
+  `;
+
+  // Chart
+  renderBarChart('dash-chart', data.daily_views || []);
+  const total = data.page_views?.total || 0;
+  document.getElementById('dash-total-views').textContent = `${total.toLocaleString()} total`;
+
+  // Top posts
+  const tp = (data.top_posts || []).map(p =>
+    `<tr><td><a href="/post/${escH(p.slug)}" target="_blank" style="color:var(--ocean)">${escH(p.title)}</a></td><td>${(p.views||0).toLocaleString()}</td></tr>`
+  ).join('') || '<tr><td colspan="2" class="empty"><div class="empty-icon">📭</div><p>No data yet</p></td></tr>';
+  document.getElementById('dash-top-posts').innerHTML = tp;
+
+  // Top pages
+  const pages = data.top_pages || [];
+  const max   = Math.max(...pages.map(p => p.views), 1);
+  document.getElementById('dash-top-pages').innerHTML = pages.map(p => `
+    <div class="tp-row">
+      <div class="tp-path" title="${escH(p.path)}">${escH(p.path)}</div>
+      <div class="tp-bar-wrap"><div class="tp-bar" style="width:${(p.views/max*100).toFixed(1)}%"></div></div>
+      <div class="tp-count">${p.views}</div>
+    </div>`).join('') || '<p class="empty">No page views yet — install GA4 to track visitors.</p>';
+}
+
+function renderBarChart(containerId, data) {
+  const el  = document.getElementById(containerId);
+  if (!el || !data.length) { el && (el.innerHTML = '<div class="empty" style="width:100%">No data</div>'); return; }
+  const max = Math.max(...data.map(d => d.views), 1);
+  el.innerHTML = data.map(d => `
+    <div style="display:flex;flex-direction:column;align-items:center;flex:1">
+      <div class="bar" style="height:${Math.max((d.views/max)*100,2)}%" title="${d.date}: ${d.views} views"></div>
+      <div class="bar-label">${d.date?.slice(5) || ''}</div>
+    </div>`).join('');
+}
+
+// ── POSTS ─────────────────────────────────────────────
+async function loadPosts() {
+  const q    = document.getElementById('post-search')?.value || '';
+  const stat = document.getElementById('post-status')?.value || 'all';
+  const cat  = document.getElementById('post-cat')?.value || '';
+  const params = new URLSearchParams({ q, status: stat, category: cat });
+  const { data } = await api('GET', `/admin/posts?${params}`);
+  document.getElementById('post-count').textContent = `${data.total || 0} posts`;
+  document.getElementById('posts-tbody').innerHTML = (data.posts || []).map(p => `
+    <tr>
+      <td><strong>${escH(p.title)}</strong><br><span style="font-size:.72rem;color:var(--smoke)">/post/${escH(p.slug)}</span></td>
+      <td><span class="badge badge-cat">${escH(p.category)}</span></td>
+      <td><span class="badge ${p.published ? 'badge-pub' : 'badge-draft'}">${p.published ? 'Live' : 'Draft'}</span></td>
+      <td>${(p.views||0).toLocaleString()}</td>
+      <td>${fmtDate(p.created_at)}</td>
+      <td><div class="cell-actions">
+        <button class="btn btn-icon btn-sm" onclick="editPost(${p.id})" title="Edit">✏️</button>
+        ${p.published
+          ? `<button class="btn btn-icon btn-sm" onclick="togglePublish(${p.id},false)" title="Unpublish">📤</button>`
+          : `<button class="btn btn-icon btn-sm" onclick="togglePublish(${p.id},true)"  title="Publish">🚀</button>`}
+        <button class="btn btn-icon btn-sm" onclick="deletePost(${p.id},'${escH(p.title).replace(/'/g,"\\'")}') " title="Delete" style="color:var(--danger)">🗑</button>
+      </div></td>
+    </tr>`).join('') || '<tr><td colspan="6" class="empty"><div class="empty-icon">✍️</div><p>No posts yet. Write your first one!</p></td></tr>';
+}
+
+function openPostModal(data) {
+  const isEdit = !!data;
+  document.getElementById('post-modal-title').textContent = isEdit ? 'Edit Post' : 'New Blog Post';
+  document.getElementById('post-id').value         = data?.id || '';
+  document.getElementById('post-title').value      = data?.title || '';
+  document.getElementById('post-subtitle').value   = data?.subtitle || '';
+  document.getElementById('post-slug').value       = data?.slug || '';
+  document.getElementById('post-category').value   = data?.category || 'budget';
+  document.getElementById('post-region').value     = data?.region || '';
+  document.getElementById('post-country').value    = data?.country || '';
+  document.getElementById('post-budget').value     = data?.daily_budget || '';
+  document.getElementById('post-readmin').value    = data?.read_minutes || 5;
+  document.getElementById('post-emoji').value      = data?.emoji || '✈️';
+  document.getElementById('post-excerpt').value    = data?.excerpt || '';
+  document.getElementById('post-body').value       = data?.body_html || '';
+  document.getElementById('post-published').checked = data ? !!data.published : true;
+  document.getElementById('post-featured').checked  = data ? !!data.featured  : false;
+  // Auto-generate slug
+  document.getElementById('post-title').addEventListener('input', function() {
+    if (!document.getElementById('post-id').value) {
+      document.getElementById('post-slug').value = slugify(this.value);
+    }
+  }, { once: true });
+  openModal('post-modal');
+}
+
+async function editPost(id) {
+  const { data } = await api('GET', `/admin/posts/${id}`);
+  openPostModal(data.post);
+}
+
+async function savePost(publish) {
+  const id = document.getElementById('post-id').value;
+  const body = {
+    title:        document.getElementById('post-title').value.trim(),
+    subtitle:     document.getElementById('post-subtitle').value.trim(),
+    slug:         document.getElementById('post-slug').value.trim(),
+    category:     document.getElementById('post-category').value,
+    region:       document.getElementById('post-region').value,
+    country:      document.getElementById('post-country').value.trim(),
+    daily_budget: document.getElementById('post-budget').value.trim(),
+    read_minutes: parseInt(document.getElementById('post-readmin').value),
+    emoji:        document.getElementById('post-emoji').value,
+    excerpt:      document.getElementById('post-excerpt').value.trim(),
+    body_html:    document.getElementById('post-body').value,
+    published:    publish || document.getElementById('post-published').checked ? 1 : 0,
+    featured:     document.getElementById('post-featured').checked ? 1 : 0,
+  };
+
+  if (!body.title) { toast('Title is required.', 'err'); return; }
+
+  const { ok, data } = id
+    ? await api('PUT',  `/admin/posts/${id}`,  body)
+    : await api('POST', '/admin/posts',         body);
+
+  if (ok) {
+    toast(id ? 'Post updated!' : 'Post created!');
+    closeModal('post-modal');
+    loadPosts();
+  } else {
+    toast(data.error || 'Error saving post.', 'err');
+  }
+}
+
+async function togglePublish(id, publish) {
+  const path = publish ? `/admin/posts/${id}/publish` : `/admin/posts/${id}/draft`;
+  const { ok } = await api('POST', path);
+  if (ok) { toast(publish ? 'Post published! 🚀' : 'Post set to draft.'); loadPosts(); }
+}
+
+async function deletePost(id, title) {
+  if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
+  const { ok } = await api('DELETE', `/admin/posts/${id}`);
+  if (ok) { toast('Post deleted.'); loadPosts(); }
+}
+
+// ── DESTINATIONS ──────────────────────────────────────
+async function loadDestinations() {
+  const { data } = await api('GET', '/admin/destinations');
+  document.getElementById('dest-tbody').innerHTML = (data.destinations || []).map(d => `
+    <tr>
+      <td style="font-size:1.5rem">${d.emoji||'🌍'}</td>
+      <td><strong>${escH(d.name)}</strong></td>
+      <td><span class="badge badge-cat">${escH(d.region)}</span></td>
+      <td style="color:var(--ok);font-weight:600">${escH(d.daily_budget||'')}</td>
+      <td>${d.guide_count||0}</td>
+      <td>${d.featured ? '⭐' : '—'}</td>
+      <td><div class="cell-actions">
+        <button class="btn btn-icon btn-sm" onclick="editDest(${d.id})">✏️</button>
+        <button class="btn btn-icon btn-sm" onclick="deleteDest(${d.id},'${escH(d.name).replace(/'/g,"\\'")}') " style="color:var(--danger)">🗑</button>
+      </div></td>
+    </tr>`).join('') || '<tr><td colspan="7" class="empty"><div class="empty-icon">🌍</div><p>No destinations yet.</p></td></tr>';
+}
+
+function openDestModal(data) {
+  document.getElementById('dest-modal-title').textContent = data ? 'Edit Destination' : 'Add Destination';
+  document.getElementById('dest-id').value           = data?.id || '';
+  document.getElementById('dest-name').value         = data?.name || '';
+  document.getElementById('dest-emoji').value        = data?.emoji || '🌍';
+  document.getElementById('dest-region').value       = data?.region || 'asia';
+  document.getElementById('dest-code').value         = data?.country_code || '';
+  document.getElementById('dest-budget-text').value  = data?.daily_budget || '';
+  document.getElementById('dest-budget-num').value   = data?.budget_usd || '';
+  document.getElementById('dest-desc').value         = data?.description || '';
+  document.getElementById('dest-guides').value       = data?.guide_count || 0;
+  document.getElementById('dest-featured').checked   = !!data?.featured;
+  openModal('dest-modal');
+}
+
+async function editDest(id) {
+  const { data } = await api('GET', `/api/destinations/${id}`);
+  openDestModal(data.destination);
+}
+
+async function saveDestination() {
+  const id   = document.getElementById('dest-id').value;
+  const body = {
+    name:         document.getElementById('dest-name').value.trim(),
+    emoji:        document.getElementById('dest-emoji').value,
+    region:       document.getElementById('dest-region').value,
+    country_code: document.getElementById('dest-code').value.toUpperCase(),
+    daily_budget: document.getElementById('dest-budget-text').value.trim(),
+    budget_usd:   parseInt(document.getElementById('dest-budget-num').value) || 0,
+    description:  document.getElementById('dest-desc').value.trim(),
+    guide_count:  parseInt(document.getElementById('dest-guides').value) || 0,
+    featured:     document.getElementById('dest-featured').checked ? 1 : 0,
+  };
+  if (!body.name) { toast('Name required.', 'err'); return; }
+  const { ok, data } = id
+    ? await api('PUT',  `/admin/destinations/${id}`, body)
+    : await api('POST', '/admin/destinations',        body);
+  if (ok) { toast('Destination saved!'); closeModal('dest-modal'); loadDestinations(); }
+  else toast(data.error || 'Error.', 'err');
+}
+
+async function deleteDest(id, name) {
+  if (!confirm(`Delete "${name}"?`)) return;
+  const { ok } = await api('DELETE', `/admin/destinations/${id}`);
+  if (ok) { toast('Deleted.'); loadDestinations(); }
+}
+
+// ── GEAR ──────────────────────────────────────────────
+async function loadGear() {
+  const { data } = await api('GET', '/admin/gear');
+  document.getElementById('gear-tbody').innerHTML = (data.items || []).map(g => `
+    <tr>
+      <td><span style="font-size:1.2rem">${g.emoji||'🎒'}</span> <strong>${escH(g.name)}</strong></td>
+      <td><span class="badge badge-cat">${escH(g.category)}</span></td>
+      <td>${escH(g.price_range||'')}</td>
+      <td>${g.rating||'—'} ★</td>
+      <td>${g.badge ? `<span class="badge ${g.badge_class||''}">${escH(g.badge)}</span>` : '—'}</td>
+      <td>${g.active ? '✅' : '❌'}</td>
+      <td><div class="cell-actions">
+        <button class="btn btn-icon btn-sm" onclick="editGear(${g.id})">✏️</button>
+        <button class="btn btn-icon btn-sm" onclick="deleteGear(${g.id},'${escH(g.name).replace(/'/g,"\\'")}') " style="color:var(--danger)">🗑</button>
+      </div></td>
+    </tr>`).join('') || '<tr><td colspan="7" class="empty"><div class="empty-icon">🎒</div><p>No gear items.</p></td></tr>';
+}
+
+function openGearModal(data) {
+  document.getElementById('gear-modal-title').textContent = data ? 'Edit Gear Item' : 'Add Gear Item';
+  document.getElementById('gear-id').value           = data?.id || '';
+  document.getElementById('gear-name').value         = data?.name || '';
+  document.getElementById('gear-emoji').value        = data?.emoji || '🎒';
+  document.getElementById('gear-category').value     = data?.category || 'bags';
+  document.getElementById('gear-price').value        = data?.price_range || '';
+  document.getElementById('gear-desc').value         = data?.description || '';
+  document.getElementById('gear-url').value          = data?.affiliate_url || '';
+  document.getElementById('gear-partner').value      = data?.affiliate_partner || '';
+  document.getElementById('gear-rating').value       = data?.rating || 4.5;
+  document.getElementById('gear-sort').value         = data?.sort_order || 99;
+  document.getElementById('gear-badge').value        = data?.badge || '';
+  document.getElementById('gear-badge-class').value  = data?.badge_class || '';
+  openModal('gear-modal');
+}
+
+async function editGear(id) {
+  const { data } = await api('GET', `/admin/gear`);
+  const item = (data.items || []).find(g => g.id === id);
+  openGearModal(item);
+}
+
+async function saveGear() {
+  const id   = document.getElementById('gear-id').value;
+  const body = {
+    name:              document.getElementById('gear-name').value.trim(),
+    emoji:             document.getElementById('gear-emoji').value,
+    category:          document.getElementById('gear-category').value,
+    price_range:       document.getElementById('gear-price').value.trim(),
+    description:       document.getElementById('gear-desc').value.trim(),
+    affiliate_url:     document.getElementById('gear-url').value.trim(),
+    affiliate_partner: document.getElementById('gear-partner').value.trim(),
+    rating:            parseFloat(document.getElementById('gear-rating').value),
+    sort_order:        parseInt(document.getElementById('gear-sort').value),
+    badge:             document.getElementById('gear-badge').value.trim(),
+    badge_class:       document.getElementById('gear-badge-class').value,
+  };
+  const { ok, data } = id
+    ? await api('PUT',  `/admin/gear/${id}`, body)
+    : await api('POST', '/admin/gear',       body);
+  if (ok) { toast('Gear item saved!'); closeModal('gear-modal'); loadGear(); }
+  else toast(data.error || 'Error.', 'err');
+}
+
+async function deleteGear(id, name) {
+  if (!confirm(`Delete "${name}"?`)) return;
+  const { ok } = await api('DELETE', `/admin/gear/${id}`);
+  if (ok) { toast('Deleted.'); loadGear(); }
+}
+
+// ── SUBSCRIBERS ───────────────────────────────────────
+async function loadSubscribers() {
+  const { data } = await api('GET', '/admin/subscribers');
+  const s = data.stats || {};
+  document.getElementById('sub-stats').innerHTML = `
+    <div class="stat-card ocean"><div class="stat-label">Active</div><div class="stat-value">${s.active||0}</div></div>
+    <div class="stat-card"><div class="stat-label">Total Ever</div><div class="stat-value">${s.total||0}</div></div>
+    <div class="stat-card"><div class="stat-label">Unsubscribed</div><div class="stat-value">${s.unsubscribed||0}</div></div>
+  `;
+  document.getElementById('subs-tbody').innerHTML = (data.subscribers || []).map(s => `
+    <tr>
+      <td>${escH(s.email)}</td>
+      <td>${escH(s.name||'—')}</td>
+      <td><span class="badge badge-cat">${escH(s.source||'website')}</span></td>
+      <td>${fmtDate(s.created_at)}</td>
+      <td><button class="btn btn-icon btn-sm" onclick="removeSubscriber(${s.id})" style="color:var(--danger)">Remove</button></td>
+    </tr>`).join('') || '<tr><td colspan="5" class="empty"><div class="empty-icon">📧</div><p>No subscribers yet.</p></td></tr>';
+}
+
+async function removeSubscriber(id) {
+  if (!confirm('Remove subscriber?')) return;
+  const { ok } = await api('DELETE', `/admin/subscribers/${id}`);
+  if (ok) { toast('Subscriber removed.'); loadSubscribers(); }
+}
+
+function exportSubscribers() {
+  window.open('/admin/subscribers/export', '_blank');
+}
+
+// ── MESSAGES ──────────────────────────────────────────
+async function loadMessages() {
+  const unread = document.getElementById('msg-filter')?.value === 'unread';
+  const { data } = await api('GET', `/admin/messages${unread ? '?unread=true' : ''}`);
+  const msgs = data.messages || [];
+  document.getElementById('messages-list').innerHTML = msgs.length ? msgs.map(m => `
+    <div style="background:${m.read ? 'var(--surface)' : 'var(--surface2)'};border:1px solid var(--border);border-radius:var(--r2);padding:1.2rem 1.4rem;margin-bottom:.8rem;${!m.read ? 'border-left:3px solid var(--ocean)' : ''}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem">
+        <div>
+          <strong style="color:var(--ink)">${escH(m.name)}</strong>
+          <span style="color:var(--smoke);font-size:.78rem"> · ${escH(m.email)}</span>
+          ${!m.read ? '<span class="badge badge-pub" style="margin-left:.5rem">NEW</span>' : ''}
+        </div>
+        <div style="display:flex;gap:.4rem;align-items:center">
+          <span style="font-size:.72rem;color:var(--smoke)">${fmtDate(m.created_at)}</span>
+          ${!m.read ? `<button class="btn btn-ghost btn-sm" onclick="markRead(${m.id})">Mark read</button>` : ''}
+          <button class="btn btn-icon btn-sm" onclick="deleteMsg(${m.id})" style="color:var(--danger)">🗑</button>
+        </div>
+      </div>
+      ${m.subject ? `<div style="font-size:.78rem;font-weight:600;color:var(--slate);margin-bottom:.3rem">${escH(m.subject)}</div>` : ''}
+      <p style="font-size:.88rem;color:var(--slate);line-height:1.6;white-space:pre-wrap">${escH(m.message)}</p>
+    </div>`).join('')
+  : '<div class="empty"><div class="empty-icon">💬</div><p>No messages yet.</p></div>';
+}
+
+async function markRead(id) {
+  await api('POST', `/admin/messages/${id}/read`);
+  loadMessages(); loadQuickStats();
+}
+
+async function deleteMsg(id) {
+  if (!confirm('Delete this message?')) return;
+  await api('DELETE', `/admin/messages/${id}`);
+  loadMessages();
+}
+
+// ── ANALYTICS ─────────────────────────────────────────
+async function loadAnalytics() {
+  const days = document.getElementById('analytics-days')?.value || 30;
+  const { data } = await api('GET', `/admin/analytics/overview?days=${days}`);
+  const c = data.counts || {};
+  document.getElementById('analytics-stats').innerHTML = `
+    <div class="stat-card ocean"><div class="stat-label">Total Views</div><div class="stat-value">${(data.page_views?.total||0).toLocaleString()}</div><div class="stat-sub">Last ${days} days</div></div>
+    <div class="stat-card coral"><div class="stat-label">Published Posts</div><div class="stat-value">${c.published_posts||0}</div></div>
+    <div class="stat-card green"><div class="stat-label">Subscribers</div><div class="stat-value">${c.subscribers||0}</div></div>
+    <div class="stat-card warn"><div class="stat-label">Unread Messages</div><div class="stat-value">${c.unread_messages||0}</div></div>
+  `;
+  renderBarChart('analytics-chart', data.daily_views || []);
+
+  const pages = data.top_pages || [];
+  const maxV  = Math.max(...pages.map(p=>p.views), 1);
+  document.getElementById('analytics-pages').innerHTML = pages.map(p => `
+    <div class="tp-row">
+      <div class="tp-path" title="${escH(p.path)}">${escH(p.path)}</div>
+      <div class="tp-bar-wrap"><div class="tp-bar" style="width:${(p.views/maxV*100).toFixed(1)}%"></div></div>
+      <div class="tp-count">${p.views}</div>
+    </div>`).join('') || '<p style="color:var(--smoke);font-size:.82rem">No page views tracked yet.</p>';
+
+  document.getElementById('analytics-posts').innerHTML = (data.top_posts || []).map(p =>
+    `<tr><td>${escH(p.title)}</td><td>${(p.views||0).toLocaleString()}</td></tr>`
+  ).join('') || '<tr><td colspan="2" style="text-align:center;color:var(--smoke);padding:1rem">No data</td></tr>';
+}
+
+// ── SETTINGS ──────────────────────────────────────────
+async function loadSettings() {
+  const { data } = await api('GET', '/admin/settings/keys');
+  const s = data.settings || {};
+  document.getElementById('settings-keys-form').innerHTML = `
+    ${['ga_tracking_id','emailjs_service','emailjs_template','emailjs_public','kiwi_api_key','site_name','author_name','author_email'].map(k => `
+      <div class="form-field">
+        <label>${k.replace(/_/g,' ')}</label>
+        <input id="key-${k}" type="${k.includes('key')||k.includes('api')||k.includes('template')||k.includes('service') ? 'password' : 'text'}" value="${escH(s[k]||'')}" placeholder="Not set">
+      </div>`).join('')}
+    <button class="btn btn-primary" onclick="saveApiKeys()">Save API Keys</button>
+    <p style="font-size:.72rem;color:var(--smoke);margin-top:.5rem">Kiwi API: ${escH(data.kiwi_api_configured||'Not set')}</p>
+  `;
+}
+
+async function saveCredentials() {
+  const user = document.getElementById('cred-user').value.trim();
+  const pass = document.getElementById('cred-pass').value;
+  const pass2= document.getElementById('cred-pass2').value;
+  if (pass !== pass2) { toast('Passwords do not match.', 'err'); return; }
+  const { ok, data } = await api('POST', '/admin/settings/credentials', { username: user, password: pass });
+  if (ok) toast('Credentials updated! Please log in again.', 'ok');
+  else toast(data.error || 'Error.', 'err');
+}
+
+async function saveApiKeys() {
+  const keys = ['ga_tracking_id','emailjs_service','emailjs_template','emailjs_public','kiwi_api_key','site_name','author_name','author_email'];
+  const body = {};
+  keys.forEach(k => { const v = document.getElementById('key-'+k)?.value.trim(); if (v) body[k] = v; });
+  const { ok } = await api('POST', '/admin/settings/keys', body);
+  if (ok) toast('API keys saved!');
+  else toast('Error saving keys.', 'err');
+}
+
+// ── UTILS ─────────────────────────────────────────────
+function backupDB() {
+  window.open('/admin/utils/backup', '_blank');
+  toast('Downloading database backup…');
+}
+
+async function clearCache() {
+  const { ok, data } = await api('POST', '/admin/utils/clear-cache');
+  if (ok) toast(`Cleared ${data.cleared} cached flight results.`);
+}
+
+async function checkHealth() {
+  const { ok, data } = await api('GET', '/admin/utils/health');
+  document.getElementById('health-result').innerHTML = ok
+    ? `✅ Server OK · DB: ${data.db_size_kb}KB · Live cache: ${data.live_cache} entries · ${data.timestamp}`
+    : '❌ Health check failed.';
+}
+
+// ── Editor helpers ─────────────────────────────────────
+function fmt(cmd) {
+  const el = document.getElementById('post-body');
+  const s = el.selectionStart, e = el.selectionEnd;
+  const sel = el.value.substring(s, e);
+  const tags = { bold: ['<strong>', '</strong>'], italic: ['<em>', '</em>'] };
+  const [open, close] = tags[cmd] || ['', ''];
+  el.value = el.value.substring(0, s) + open + sel + close + el.value.substring(e);
+}
+
+function insertTag(tag) {
+  const el = document.getElementById('post-body');
+  const s  = el.selectionStart, e = el.selectionEnd;
+  const sel = el.value.substring(s, e) || 'Your heading here';
+  el.value = el.value.substring(0, s) + `<${tag}>${sel}</${tag}>\n` + el.value.substring(e);
+}
+
+function insertList(type) {
+  const el = document.getElementById('post-body');
+  const pos = el.selectionEnd;
+  const snippet = `<${type}>\n  <li>Item one</li>\n  <li>Item two</li>\n  <li>Item three</li>\n</${type}>\n`;
+  el.value = el.value.substring(0, pos) + snippet + el.value.substring(pos);
+}
+
+function insertLink() {
+  const url  = prompt('URL:');
+  if (!url) return;
+  const text = prompt('Link text:') || url;
+  const el   = document.getElementById('post-body');
+  const pos  = el.selectionEnd;
+  el.value   = el.value.substring(0, pos) + `<a href="${url}" target="_blank" rel="noopener">${text}</a>` + el.value.substring(pos);
+}
+
+function insertCallout(type) {
+  const el  = document.getElementById('post-body');
+  const pos = el.selectionEnd;
+  const templates = {
+    tip:     `<div class="callout-box callout-tip">\n  <h4>✦ Tip title here</h4>\n  <p>Your tip text here.</p>\n</div>\n`,
+    warning: `<div class="callout-box callout-warning">\n  <h4>⚠ Warning title</h4>\n  <p>Your warning text here.</p>\n</div>\n`,
+    cta:     `<div class="callout-box callout-cta">\n  <h4>CTA Title</h4>\n  <p>Short description here.</p>\n  <a href="YOUR_URL" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:.85rem;padding:10px 22px;">Button Text →</a>\n</div>\n`,
+  };
+  el.value = el.value.substring(0, pos) + templates[type] + el.value.substring(pos);
+}
+
+function insertBudgetTable() {
+  const el  = document.getElementById('post-body');
+  const pos = el.selectionEnd;
+  el.value  = el.value.substring(0, pos) + `<table class="budget-table">
+<thead><tr><th>Category</th><th>Daily Average</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Accommodation</td><td class="price">$10–15</td><td>Hostels or guesthouses</td></tr>
+<tr><td>Food</td><td class="price">$8–12</td><td>Street food + local restaurants</td></tr>
+<tr><td>Transport</td><td class="price">$3–5</td><td>Local transport</td></tr>
+<tr><td>Activities</td><td class="price">$5–8</td><td>Entry fees, tours</td></tr>
+</tbody>
+<tfoot><tr><td><strong>Total</strong></td><td class="price"><strong>$26–40/day</strong></td><td>Average: $33/day</td></tr></tfoot>
+</table>\n` + el.value.substring(pos);
+}
+
+// ── Modal helpers ──────────────────────────────────────
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('modal-overlay')) {
+    e.target.classList.remove('open');
+  }
+});
+
+// ── Boot ───────────────────────────────────────────────
+checkAuth();
+</script>
+</body>
+</html>
