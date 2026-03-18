@@ -2,7 +2,8 @@
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About Brandon — WanderCheap | 6 Years, 48 Countries, $40/Day Average</title>
-<link rel="stylesheet" href="/static/css/style.css">  <!-- SEO Meta Tags -->
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css">  <!-- SEO Meta Tags -->
   <meta name="description" content="Hi, I am Brandon. I quit my job in 2019 with $5,000 and a one-way ticket. Six years later I am still going — here is how.">
   <meta name="keywords" content="budget traveller, full time travel, travel blogger, wandercheap">
   <meta name="author" content="Brandon — WanderCheap">
@@ -119,7 +120,21 @@
   </p>
 </div>
 <footer><div><div class="footer-logo">Wander<span>Cheap</span></div><p>Honest budget travel since 2019. Real costs, zero fluff.</p></div><div><h4>Explore</h4><ul><li onclick="location.href='/destinations'">Destinations</li><li onclick="location.href='/blog'">Blog</li><li onclick="location.href='/gear'">Gear</li></ul></div><div><h4>Partners</h4><ul><li><a href="https://www.trip.com/t/D7h96HY9wT2" target="_blank" style="color:inherit">Trip.com</a></li><li><a href="https://kiwi.tpo.lu/x91Fgm03" target="_blank" style="color:inherit">Kiwi.com</a></li><li><a href="https://airalo.tpo.lu/fCHtQrfe" target="_blank" style="color:inherit">Airalo</a></li><li><a href="https://klook.tpo.lu/xh2cAmGk" target="_blank" style="color:inherit">Klook</a></li></ul></div><div><h4>Info</h4><ul><li>Disclosure</li><li onclick="location.href='/about'">About</li><li>Contact</li></ul></div></footer>
-<div class="footer-bottom">© 2025 WanderCheap · <a href="#">Disclosure</a></div>
+<div class="footer-bottom">© 2025 WanderCheap · <a href="#">Disclosure</a> · <a href="/search">Search</a></div>
 <script src="/static/js/main.js"></script>
 <script src="/static/js/api.js"></script>
+
+<div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#012A4A;color:rgba(255,255,255,.85);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;z-index:800;flex-wrap:wrap;border-top:2px solid #FFD166">
+  <p style="font-size:.82rem;margin:0">🍪 This site uses cookies for analytics. <a href="/privacy" style="color:#48CAE4">Privacy Policy</a></p>
+  <button onclick="acceptCookies()" style="background:#FF4757;color:#fff;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-size:.82rem;font-weight:600;white-space:nowrap">Accept & Close</button>
+</div>
+<script>
+if (!localStorage.getItem('wc_cookies_ok')) {
+  document.getElementById('cookie-banner').style.display = 'flex';
+}
+function acceptCookies() {
+  localStorage.setItem('wc_cookies_ok', '1');
+  document.getElementById('cookie-banner').style.display = 'none';
+}
+</script>
 </body></html>

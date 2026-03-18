@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blog — WanderCheap | Budget Travel Guides & Tips</title>
-<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css">
   <!-- SEO Meta Tags -->
   <meta name="description" content="Real budget travel posts: flight deal tricks, country cost breakdowns, gear reviews and travel tips from 48 countries.">
   <meta name="keywords" content="budget travel blog, cheap travel tips, backpacking blog, travel guides">
@@ -43,6 +44,7 @@
     <li><a href="/blog" class="active">Blog</a></li>
     <li><a href="/gear">Gear</a></li>
     <li><a href="/about">About</a></li>
+    <li><a href="/contact" class="nav-cta">Contact</a></li>
     <li><a href="/blog" class="nav-cta">Start Reading</a></li>
   </ul>
   <div class="nav-ham" onclick="toggleMobile()"><span></span><span></span><span></span></div>
@@ -67,31 +69,31 @@
 
 <div class="blog-layout">
   <main id="main-content" class="post-list">
-    <a href="pages/post-thailand.html" class="post-item" data-cat="budget">
+    <a href="/post/thailand-on-30-dollars" class="post-item" data-cat="budget">
       <div class="post-thumb">🇹🇭</div>
       <div><p class="post-cat-label">Budget Guide</p><h3>Thailand on $30 a Day: The Full Honest Breakdown</h3><p>Three weeks, every expense tracked — from Bangkok street food to Chiang Mai temple runs and island hopping.</p><div class="post-meta-row"><span class="post-date">March 10, 2025</span><span class="post-tag-pill">8 min read</span></div></div>
     </a>
-    <a href="pages/post-flights.html" class="post-item" data-cat="flights">
+    <a href="/post/how-i-find-200-flights" class="post-item" data-cat="flights">
       <div class="post-thumb">✈️</div>
       <div><p class="post-cat-label">Flight Deals</p><h3>How I Find $200 Flights to Asia Every Single Time</h3><p>The exact Kiwi.com alert setup, best booking windows, and the one trick that saved me $320 on a Bangkok flight.</p><div class="post-meta-row"><span class="post-date">Feb 28, 2025</span><span class="post-tag-pill">6 min read</span></div></div>
     </a>
-    <a href="pages/post-lisbon.html" class="post-item" data-cat="city">
+    <a href="/post/lisbon-under-55" class="post-item" data-cat="city">
       <div class="post-thumb">🇵🇹</div>
       <div><p class="post-cat-label">City Guide</p><h3>Lisbon Under $55/Day: Neighbourhoods, Hostels & Hidden Eats</h3><p>The cheapest way to do Lisbon properly — the neighbourhoods nobody tells you about and the food markets that replace restaurants.</p><div class="post-meta-row"><span class="post-date">Feb 14, 2025</span><span class="post-tag-pill">7 min read</span></div></div>
     </a>
-    <a href="pages/post-colombia.html" class="post-item" data-cat="budget">
+    <a href="/post/colombia-on-35" class="post-item" data-cat="budget">
       <div class="post-thumb">🇨🇴</div>
       <div><p class="post-cat-label">Budget Guide</p><h3>Colombia on $35 a Day: Medellín, Cartagena & the Coffee Region</h3><p>How to do Colombia's three best destinations back to back — without the tourist-tax hotels and overpriced tours.</p><div class="post-meta-row"><span class="post-date">Jan 30, 2025</span><span class="post-tag-pill">10 min read</span></div></div>
     </a>
-    <a href="pages/post-georgia.html" class="post-item" data-cat="budget">
+    <a href="/post/georgia-22-dollars" class="post-item" data-cat="budget">
       <div class="post-thumb">🇬🇪</div>
       <div><p class="post-cat-label">Budget Guide</p><h3>Georgia: Europe's Best-Kept Secret at $22 a Day</h3><p>Wine you drink from the source, mountains that rival the Alps, and a hospitality culture that means strangers feed you dinner. For $22 a day.</p><div class="post-meta-row"><span class="post-date">Jan 15, 2025</span><span class="post-tag-pill">8 min read</span></div></div>
     </a>
-    <a href="pages/post-insurance.html" class="post-item" data-cat="tips">
+    <a href="/post/travel-insurance-2025" class="post-item" data-cat="tips">
       <div class="post-thumb">🛡️</div>
       <div><p class="post-cat-label">Travel Tips</p><h3>Travel Insurance for Backpackers: What You Actually Need in 2025</h3><p>I've tested SafetyWing, World Nomads, and four others across real claims. Here's the honest ranking, with the one I actually renew every month.</p><div class="post-meta-row"><span class="post-date">Jan 3, 2025</span><span class="post-tag-pill">9 min read</span></div></div>
     </a>
-    <a href="pages/post-esim.html" class="post-item" data-cat="tips">
+    <a href="/post/airalo-esim-vs-local-sim" class="post-item" data-cat="tips">
       <div class="post-thumb">📱</div>
       <div><p class="post-cat-label">Travel Tips</p><h3>Airalo eSIM vs Local SIM: Which Saves More Money Abroad?</h3><p>I tested both across 12 countries. The answer changes depending on how long you stay — here's the full breakdown with real prices.</p><div class="post-meta-row"><span class="post-date">Dec 20, 2024</span><span class="post-tag-pill">5 min read</span></div></div>
     </a>
@@ -106,11 +108,11 @@
     <div class="sw">
       <h4>Popular Posts</h4>
       <ul class="pop-list">
-        <li onclick="location.href='pages/post-thailand.html'">Thailand on $30 a Day</li>
-        <li onclick="location.href='pages/post-flights.html'">How to Find $200 Flights</li>
-        <li onclick="location.href='pages/post-colombia.html'">Colombia on $35/Day</li>
-        <li onclick="location.href='pages/post-georgia.html'">Georgia at $22/Day</li>
-        <li onclick="location.href='pages/post-insurance.html'">Travel Insurance Ranked</li>
+        <li onclick="location.href='/post/thailand-on-30-dollars'">Thailand on $30 a Day</li>
+        <li onclick="location.href='/post/how-i-find-200-flights'">How to Find $200 Flights</li>
+        <li onclick="location.href='/post/colombia-on-35'">Colombia on $35/Day</li>
+        <li onclick="location.href='/post/georgia-22-dollars'">Georgia at $22/Day</li>
+        <li onclick="location.href='/post/travel-insurance-2025'">Travel Insurance Ranked</li>
       </ul>
     </div>
     <div class="sw dark">
@@ -170,8 +172,22 @@
   <div><h4>Navigate</h4><ul><li onclick="location.href='/'">Home</li><li onclick="location.href='/destinations'">Destinations</li><li onclick="location.href='/gear'">Gear</li><li onclick="location.href='/about'">About</li></ul></div>
   <div></div><div></div>
 </footer>
-<div class="footer-bottom">© 2025 WanderCheap · <a href="#">Disclosure</a></div>
+<div class="footer-bottom">© 2025 WanderCheap · <a href="#">Disclosure</a> · <a href="/search">Search</a></div>
 <script src="/static/js/main.js"></script>
 <script src="/static/js/api.js"></script>
+
+<div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#012A4A;color:rgba(255,255,255,.85);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;z-index:800;flex-wrap:wrap;border-top:2px solid #FFD166">
+  <p style="font-size:.82rem;margin:0">🍪 This site uses cookies for analytics. <a href="/privacy" style="color:#48CAE4">Privacy Policy</a></p>
+  <button onclick="acceptCookies()" style="background:#FF4757;color:#fff;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-size:.82rem;font-weight:600;white-space:nowrap">Accept & Close</button>
+</div>
+<script>
+if (!localStorage.getItem('wc_cookies_ok')) {
+  document.getElementById('cookie-banner').style.display = 'flex';
+}
+function acceptCookies() {
+  localStorage.setItem('wc_cookies_ok', '1');
+  document.getElementById('cookie-banner').style.display = 'none';
+}
+</script>
 </body>
 </html>

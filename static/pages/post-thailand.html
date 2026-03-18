@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Thailand on $30 a Day | WanderCheap</title>
-<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css">
   <!-- SEO Meta Tags -->
   <meta name="description" content="Three weeks in Thailand, every expense tracked. Real budget breakdown: accommodation, food, transport, activities. $29/day average.">
   <meta name="keywords" content="Thailand budget travel, Thailand on a budget, cheap Thailand, backpacking Thailand">
@@ -45,7 +46,8 @@
 <a href="#main-content" class="skip-link">Skip to content</a>
 <nav id="main-nav">
   <div class="logo" onclick="location.href='/'">Wander<span>Cheap</span><small>Budget Travel Blog</small></div>
-  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/destinations">Destinations</a></li><li><a href="/blog" class="active">Blog</a></li><li><a href="/gear">Gear</a></li><li><a href="/about">About</a></li><li><a href="/blog" class="nav-cta">Start Reading</a></li></ul>
+  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/destinations">Destinations</a></li><li><a href="/blog" class="active">Blog</a></li><li><a href="/gear">Gear</a></li><li><a href="/about">About</a></li>
+    <li><a href="/contact" class="nav-cta">Contact</a></li><li><a href="/blog" class="nav-cta">Start Reading</a></li></ul>
   <div class="nav-ham" onclick="toggleMobile()"><span></span><span></span><span></span></div>
 </nav>
 <div class="mobile-menu" id="mobile-menu"><a href="/">Home</a><a href="/destinations">Destinations</a><a href="/blog">Blog</a><a href="/gear">Gear</a><a href="/about">About</a></div>
@@ -143,7 +145,21 @@
   </p>
 </div>
 <footer><div><div class="footer-logo">Wander<span>Cheap</span></div><p>Honest budget travel since 2019.</p></div><div><h4>Navigate</h4><ul><li onclick="location.href='/'">Home</li><li onclick="location.href='/blog'">Blog</li><li onclick="location.href='/destinations'">Destinations</li></ul></div><div></div><div></div></footer>
-<div class="footer-bottom">© 2025 WanderCheap · <a href="#">Disclosure</a></div>
+<div class="footer-bottom">© 2025 WanderCheap · <a href="#">Disclosure</a> · <a href="/search">Search</a></div>
 <script src="/static/js/main.js"></script>
 <script src="/static/js/api.js"></script>
+
+<div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#012A4A;color:rgba(255,255,255,.85);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;z-index:800;flex-wrap:wrap;border-top:2px solid #FFD166">
+  <p style="font-size:.82rem;margin:0">🍪 This site uses cookies for analytics. <a href="/privacy" style="color:#48CAE4">Privacy Policy</a></p>
+  <button onclick="acceptCookies()" style="background:#FF4757;color:#fff;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-size:.82rem;font-weight:600;white-space:nowrap">Accept & Close</button>
+</div>
+<script>
+if (!localStorage.getItem('wc_cookies_ok')) {
+  document.getElementById('cookie-banner').style.display = 'flex';
+}
+function acceptCookies() {
+  localStorage.setItem('wc_cookies_ok', '1');
+  document.getElementById('cookie-banner').style.display = 'none';
+}
+</script>
 </body></html>
