@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — WanderCheap | Budget Travel Guides & Tips</title>
+<link rel="stylesheet" href="/static/css/style.css">
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Real budget travel posts: flight deal tricks, country cost breakdowns, gear reviews and travel tips from 48 countries.">
+  <meta name="keywords" content="budget travel blog, cheap travel tips, backpacking blog, travel guides">
+  <meta name="author" content="Brandon — WanderCheap">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://wandercheap.com/blog">
+  <!-- Open Graph -->
+  <meta property="og:type" content="blog">
+  <meta property="og:title" content="Blog — WanderCheap | Budget Travel Guides & Tips">
+  <meta property="og:description" content="Real budget travel posts: flight deal tricks, country cost breakdowns, gear reviews and travel tips from 48 countries.">
+  <meta property="og:url" content="https://wandercheap.com/blog">
+  <meta property="og:site_name" content="WanderCheap">
+  <meta property="og:image" content="https://wandercheap.com/static/img/og-default.jpg">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog — WanderCheap | Budget Travel Guides & Tips">
+  <meta name="twitter:description" content="Real budget travel posts: flight deal tricks, country cost breakdowns, gear reviews and travel tips from 48 countries.">
+  <meta name="twitter:site" content="@wandercheap">
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "WanderCheap",
+    "url": "https://wandercheap.com",
+    "description": "Budget travel guides from 48 countries",
+    "author": {"@type": "Person", "name": "Brandon"}
+  }</script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
+<nav id="main-nav">
+  <div class="logo" onclick="location.href='/'">Wander<span>Cheap</span><small>Budget Travel Blog</small></div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/destinations">Destinations</a></li>
+    <li><a href="/blog" class="active">Blog</a></li>
+    <li><a href="/gear">Gear</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/blog" class="nav-cta">Start Reading</a></li>
+  </ul>
+  <div class="nav-ham" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/">Home</a><a href="/destinations">Destinations</a>
+  <a href="/blog">Blog</a><a href="/gear">Gear</a><a href="/about">About</a>
+</div>
+
+<div id="main-content" class="blog-hero fade-in">
+  <h1>The <em>Blog</em></h1>
+  <p>Real stories, honest costs, and practical tips from the road. Updated weekly.</p>
+  <div class="blog-cats">
+    <button class="blog-cat-btn active" onclick="filterBlog(this,'all')">All Posts</button>
+    <button class="blog-cat-btn" onclick="filterBlog(this,'budget')">Budget Guides</button>
+    <button class="blog-cat-btn" onclick="filterBlog(this,'flights')">Flight Deals</button>
+    <button class="blog-cat-btn" onclick="filterBlog(this,'gear')">Gear Reviews</button>
+    <button class="blog-cat-btn" onclick="filterBlog(this,'tips')">Travel Tips</button>
+    <button class="blog-cat-btn" onclick="filterBlog(this,'city')">City Guides</button>
+  </div>
+</div>
+
+<div class="blog-layout">
+  <main id="main-content" class="post-list">
+    <a href="pages/post-thailand.html" class="post-item" data-cat="budget">
+      <div class="post-thumb">🇹🇭</div>
+      <div><p class="post-cat-label">Budget Guide</p><h3>Thailand on $30 a Day: The Full Honest Breakdown</h3><p>Three weeks, every expense tracked — from Bangkok street food to Chiang Mai temple runs and island hopping.</p><div class="post-meta-row"><span class="post-date">March 10, 2025</span><span class="post-tag-pill">8 min read</span></div></div>
+    </a>
+    <a href="pages/post-flights.html" class="post-item" data-cat="flights">
+      <div class="post-thumb">✈️</div>
+      <div><p class="post-cat-label">Flight Deals</p><h3>How I Find $200 Flights to Asia Every Single Time</h3><p>The exact Kiwi.com alert setup, best booking windows, and the one trick that saved me $320 on a Bangkok flight.</p><div class="post-meta-row"><span class="post-date">Feb 28, 2025</span><span class="post-tag-pill">6 min read</span></div></div>
+    </a>
+    <a href="pages/post-lisbon.html" class="post-item" data-cat="city">
+      <div class="post-thumb">🇵🇹</div>
+      <div><p class="post-cat-label">City Guide</p><h3>Lisbon Under $55/Day: Neighbourhoods, Hostels & Hidden Eats</h3><p>The cheapest way to do Lisbon properly — the neighbourhoods nobody tells you about and the food markets that replace restaurants.</p><div class="post-meta-row"><span class="post-date">Feb 14, 2025</span><span class="post-tag-pill">7 min read</span></div></div>
+    </a>
+    <a href="pages/post-colombia.html" class="post-item" data-cat="budget">
+      <div class="post-thumb">🇨🇴</div>
+      <div><p class="post-cat-label">Budget Guide</p><h3>Colombia on $35 a Day: Medellín, Cartagena & the Coffee Region</h3><p>How to do Colombia's three best destinations back to back — without the tourist-tax hotels and overpriced tours.</p><div class="post-meta-row"><span class="post-date">Jan 30, 2025</span><span class="post-tag-pill">10 min read</span></div></div>
+    </a>
+    <a href="pages/post-georgia.html" class="post-item" data-cat="budget">
+      <div class="post-thumb">🇬🇪</div>
+      <div><p class="post-cat-label">Budget Guide</p><h3>Georgia: Europe's Best-Kept Secret at $22 a Day</h3><p>Wine you drink from the source, mountains that rival the Alps, and a hospitality culture that means strangers feed you dinner. For $22 a day.</p><div class="post-meta-row"><span class="post-date">Jan 15, 2025</span><span class="post-tag-pill">8 min read</span></div></div>
+    </a>
+    <a href="pages/post-insurance.html" class="post-item" data-cat="tips">
+      <div class="post-thumb">🛡️</div>
+      <div><p class="post-cat-label">Travel Tips</p><h3>Travel Insurance for Backpackers: What You Actually Need in 2025</h3><p>I've tested SafetyWing, World Nomads, and four others across real claims. Here's the honest ranking, with the one I actually renew every month.</p><div class="post-meta-row"><span class="post-date">Jan 3, 2025</span><span class="post-tag-pill">9 min read</span></div></div>
+    </a>
+    <a href="pages/post-esim.html" class="post-item" data-cat="tips">
+      <div class="post-thumb">📱</div>
+      <div><p class="post-cat-label">Travel Tips</p><h3>Airalo eSIM vs Local SIM: Which Saves More Money Abroad?</h3><p>I tested both across 12 countries. The answer changes depending on how long you stay — here's the full breakdown with real prices.</p><div class="post-meta-row"><span class="post-date">Dec 20, 2024</span><span class="post-tag-pill">5 min read</span></div></div>
+    </a>
+  </main>
+
+  <aside class="sidebar">
+    <div class="sw dark">
+      <h4>Cheap flights with Kiwi.com</h4>
+      <p>Creative routings from multiple airlines. I've saved $100+ on a single booking. Set price alerts and never overpay.</p>
+      <a href="https://kiwi.tpo.lu/x91Fgm03" target="_blank" rel="noopener" class="btn btn-primary btn-full btn-sm">Search Kiwi.com →</a>
+    </div>
+    <div class="sw">
+      <h4>Popular Posts</h4>
+      <ul class="pop-list">
+        <li onclick="location.href='pages/post-thailand.html'">Thailand on $30 a Day</li>
+        <li onclick="location.href='pages/post-flights.html'">How to Find $200 Flights</li>
+        <li onclick="location.href='pages/post-colombia.html'">Colombia on $35/Day</li>
+        <li onclick="location.href='pages/post-georgia.html'">Georgia at $22/Day</li>
+        <li onclick="location.href='pages/post-insurance.html'">Travel Insurance Ranked</li>
+      </ul>
+    </div>
+    <div class="sw dark">
+      <h4>eSIM from $5 — Airalo</h4>
+      <p>Buy before you fly. Connect the moment you land — no SIM queue, no roaming charges in 190+ countries.</p>
+      <a href="https://airalo.tpo.lu/fCHtQrfe" target="_blank" rel="noopener" class="btn btn-primary btn-full btn-sm">Get Airalo eSIM →</a>
+    </div>
+    <div class="sw">
+      <h4>Topics</h4>
+      <div class="tag-cloud">
+        <span class="tag" onclick="filterBlog(null,'budget')">Budget Tips</span>
+        <span class="tag" onclick="filterBlog(null,'flights')">Flights</span>
+        <span class="tag">Asia</span><span class="tag">Europe</span>
+        <span class="tag" onclick="filterBlog(null,'gear')">Gear</span>
+        <span class="tag">Hostels</span>
+        <span class="tag" onclick="filterBlog(null,'tips')">Insurance</span>
+        <span class="tag">Visas</span><span class="tag">Food</span>
+      </div>
+    </div>
+    <div class="sw dark">
+      <h4>Flight delayed? Claim cash</h4>
+      <p>AirHelp checks your flights for compensation. Free to check — only charges if you win. I've claimed $400+ total.</p>
+      <a href="https://airhelp.tpo.lu/W5fXJWaH" target="_blank" rel="noopener" class="btn btn-primary btn-full btn-sm">Check with AirHelp →</a>
+    </div>
+  </aside>
+</div>
+
+<div class="social-footer">
+  <p class="social-footer-label">Follow Brandon on</p>
+  <div class="social-links">
+    <a href="YOUR_INSTAGRAM_URL" target="_blank" rel="noopener" class="social-link instagram" title="Instagram" aria-label="Follow on Instagram">
+      <span class="sicon">📸</span><span>Instagram</span>
+    </a>
+    <a href="YOUR_YOUTUBE_URL" target="_blank" rel="noopener" class="social-link youtube" title="YouTube" aria-label="Subscribe on YouTube">
+      <span class="sicon">▶</span><span>YouTube</span>
+    </a>
+    <a href="YOUR_TIKTOK_URL" target="_blank" rel="noopener" class="social-link tiktok" title="TikTok" aria-label="Follow on TikTok">
+      <span class="sicon">🎵</span><span>TikTok</span>
+    </a>
+    <a href="YOUR_TWITTER_URL" target="_blank" rel="noopener" class="social-link twitter" title="Twitter / X" aria-label="Follow on Twitter">
+      <span class="sicon">𝕏</span><span>Twitter / X</span>
+    </a>
+    <a href="YOUR_PINTEREST_URL" target="_blank" rel="noopener" class="social-link pinterest" title="Pinterest" aria-label="Follow on Pinterest">
+      <span class="sicon">📌</span><span>Pinterest</span>
+    </a>
+    <a href="YOUR_FACEBOOK_URL" target="_blank" rel="noopener" class="social-link facebook" title="Facebook" aria-label="Follow on Facebook">
+      <span class="sicon">f</span><span>Facebook</span>
+    </a>
+  </div>
+  <p class="social-footer-tagline">
+    Real budget travel content every week. 🌍 Follow along for deals, guides &amp; honest tips.<br>
+    <a href="mailto:hello@wandercheap.com">hello@wandercheap.com</a>
+  </p>
+</div>
+<footer>
+  <div><div class="footer-logo">Wander<span>Cheap</span></div><p>Honest budget travel since 2019.</p></div>
+  <div><h4>Navigate</h4><ul><li onclick="location.href='/'">Home</li><li onclick="location.href='/destinations'">Destinations</li><li onclick="location.href='/gear'">Gear</li><li onclick="location.href='/about'">About</li></ul></div>
+  <div></div><div></div>
+</footer>
+<div class="footer-bottom">© 2025 WanderCheap · <a href="#">Disclosure</a></div>
+<script src="/static/js/main.js"></script>
+<script src="/static/js/api.js"></script>
+</body>
+</html>
