@@ -46,20 +46,21 @@
   </div>
   <ul class="nav-links">
     <li><a href="/" class="active">Home</a></li>
-    <li><a href="/destinations">Destinations</a></li>
-    <li><a href="/blog">Blog</a></li>
-    <li><a href="/gear">Gear</a></li>
-    <li><a href="/about">About</a></li>
+    <li><a href="/destinations" data-i18n="nav.destinations">Destinations</a></li>
+    <li><a href="/blog" data-i18n="nav.blog">Blog</a></li>
+    <li><a href="/gear" data-i18n="nav.gear">Gear</a></li>
+    <li><a href="/about" data-i18n="nav.about">About</a></li>
     <li><a href="/blog" class="nav-cta">Start Reading</a></li>
   </ul>
+  <div class="lang-switcher" id="lang-switcher"></div>
   <div class="nav-ham" onclick="toggleMobile()"><span></span><span></span><span></span></div>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
-  <a href="/">Home</a>
-  <a href="/destinations">Destinations</a>
-  <a href="/blog">Blog</a>
-  <a href="/gear">Gear</a>
-  <a href="/about">About</a>
+  <a href="/" data-i18n="nav.home">Home</a>
+  <a href="/destinations" data-i18n="nav.destinations">Destinations</a>
+  <a href="/blog" data-i18n="nav.blog">Blog</a>
+  <a href="/gear" data-i18n="nav.gear">Gear</a>
+  <a href="/about" data-i18n="nav.about">About</a>
 </div>
 
 <!-- ═══ HERO ═══ -->
@@ -95,22 +96,21 @@
     <h2>Featured <em>Guides</em></h2>
     <a href="/blog" class="see-all">View all posts →</a>
   </div>
-  <div class="cards-grid">
-    <a href="/post/thailand-on-30-dollars" class="card">
-      <div class="card-img">🇹🇭<span class="card-region">Asia</span><span class="card-budget">~$30/day</span></div>
-      <div class="card-body"><h3>Thailand on $30 a Day</h3><p>Bangkok street food to Chiang Mai temples — complete budget breakdown with hostel picks.</p><div class="card-meta"><span class="card-tag">Budget Guide</span><span>8 min read</span></div></div>
-    </a>
-    <a href="/post/lisbon-under-55" class="card">
-      <div class="card-img">🇵🇹<span class="card-region">Europe</span><span class="card-budget">~$55/day</span></div>
-      <div class="card-body"><h3>Lisbon for Under $55/Day</h3><p>Europe's most underrated budget gem. Free museums, $2 pastéis, cheap Airbnbs and hostels.</p><div class="card-meta"><span class="card-tag">City Guide</span><span>6 min read</span></div></div>
-    </a>
-    <a href="/post/colombia-on-35" class="card">
-      <div class="card-img">🇨🇴<span class="card-region">Americas</span><span class="card-budget">~$35/day</span></div>
-      <div class="card-body"><h3>Colombia: The Backpacker's Secret</h3><p>Medellín, Cartagena & the coffee region without tourist traps. Real budget tips inside.</p><div class="card-meta"><span class="card-tag">Itinerary</span><span>10 min read</span></div></div>
-    </a>
+  <div class="cards-grid" id="featured-posts-grid"><div style="grid-column:1/-1;padding:2rem;text-align:center;color:var(--smoke)">Loading…</div></div>
   </div>
 </div>
 
+
+<!-- ══ TOP GEAR PICKS ══════════════════════════════════ -->
+<div class="section">
+  <div class="section-head">
+    <h2>Top <em>Gear</em> Picks</h2>
+    <a class="section-link" href="/gear">See all gear →</a>
+  </div>
+  <div class="cards-grid" id="homepage-gear-grid">
+    <div style="grid-column:1/-1;padding:2rem;text-align:center;color:var(--smoke)">Loading…</div>
+  </div>
+</div>
 <!-- ═══ AFFILIATE STRIP ═══ -->
 <div class="aff-strip">
   <div>
@@ -125,10 +125,9 @@
     <h2>Top <em>Destinations</em></h2>
     <a href="/destinations" class="see-all">See all →</a>
   </div>
-  <div class="cards-grid">
-    <a href="/destinations" class="card"><div class="card-img">🇻🇳<span class="card-region">Asia</span></div><div class="card-body"><h3>Vietnam</h3><p>Street pho, motorbike rides, and $8 beds. The ultimate backpacker trail.</p><div class="card-meta"><span class="card-tag">~$25/day</span><span>12 guides</span></div></div></a>
-    <a href="/destinations" class="card"><div class="card-img">🇲🇦<span class="card-region">Africa</span></div><div class="card-body"><h3>Morocco</h3><p>Medinas, mountains, and mint tea on a desert budget. Wildly underrated.</p><div class="card-meta"><span class="card-tag">~$40/day</span><span>8 guides</span></div></a>
-    <a href="/post/georgia-22-dollars" class="card"><div class="card-img">🇬🇪<span class="card-region">Caucasus</span></div><div class="card-body"><h3>Georgia</h3><p>Wine, mountains, and warm locals. Europe's best-kept secret at $20/day.</p><div class="card-meta"><span class="card-tag">~$22/day</span><span>5 guides</span></div></div></a>
+  <div class="cards-grid" id="top-dest-grid"><div style="grid-column:1/-1;padding:2rem;text-align:center;color:var(--smoke)">Loading…</div></div></div></a>
+    
+    
   </div>
 </div>
 
@@ -143,42 +142,125 @@
 </div>
 
 <!-- ═══ FOOTER ═══ -->
-<div class="social-footer">
-  <p class="social-footer-label">Follow Brandon on</p>
-  <div class="social-links">
-    <a href="YOUR_INSTAGRAM_URL" target="_blank" rel="noopener" class="social-link instagram" title="Instagram" aria-label="Follow on Instagram">
-      <span class="sicon">📸</span><span>Instagram</span>
-    </a>
-    <a href="YOUR_YOUTUBE_URL" target="_blank" rel="noopener" class="social-link youtube" title="YouTube" aria-label="Subscribe on YouTube">
-      <span class="sicon">▶</span><span>YouTube</span>
-    </a>
-    <a href="YOUR_TIKTOK_URL" target="_blank" rel="noopener" class="social-link tiktok" title="TikTok" aria-label="Follow on TikTok">
-      <span class="sicon">🎵</span><span>TikTok</span>
-    </a>
-    <a href="YOUR_TWITTER_URL" target="_blank" rel="noopener" class="social-link twitter" title="Twitter / X" aria-label="Follow on Twitter">
-      <span class="sicon">𝕏</span><span>Twitter / X</span>
-    </a>
-    <a href="YOUR_PINTEREST_URL" target="_blank" rel="noopener" class="social-link pinterest" title="Pinterest" aria-label="Follow on Pinterest">
-      <span class="sicon">📌</span><span>Pinterest</span>
-    </a>
-    <a href="YOUR_FACEBOOK_URL" target="_blank" rel="noopener" class="social-link facebook" title="Facebook" aria-label="Follow on Facebook">
-      <span class="sicon">f</span><span>Facebook</span>
-    </a>
-  </div>
-  <p class="social-footer-tagline">
-    Real budget travel content every week. 🌍 Follow along for deals, guides &amp; honest tips.<br>
-    <a href="mailto:hello@wandercheap.com">hello@wandercheap.com</a>
-  </p>
-</div>
-<footer>
-  <div><div class="footer-logo">Wander<span>Cheap</span></div><p>Honest budget travel since 2019. Real costs, real experiences, zero fluff.</p></div>
-  <div><h4>Explore</h4><ul><li onclick="location.href='/destinations'">Destinations</li><li>Asia</li><li>Europe</li><li>Americas</li><li>Africa</li></ul></div>
-  <div><h4>Blog</h4><ul><li onclick="location.href='/blog'">All Posts</li><li>Budget Guides</li><li>Itineraries</li><li>Gear Reviews</li></ul></div>
-  <div><h4>Info</h4><ul><li onclick="location.href='/about'">About</li><li>Disclosure</li><li>Contact</li><li>Newsletter</li></ul></div>
-</footer>
-<div class="footer-bottom">© 2025 WanderCheap · <a href="#">Disclosure</a> · Built with HTML, CSS & JS</div>
+<footer class="site-footer" id="site-footer">
 
+  <!-- Newsletter strip -->
+  <div class="footer-nl">
+    <div class="footer-nl-text">
+      <h3>Get the best deals in your inbox</h3>
+      <p>Weekly budget guides, flight deals, and honest reviews. No spam — ever.</p>
+    </div>
+    <div class="footer-nl-form">
+      <input type="email" id="footer-email" placeholder="your@email.com">
+      <button onclick="subscribeNewsletter('footer')">Subscribe</button>
+    </div>
+  </div>
+
+  <!-- Main grid -->
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-logo">Wander<span>Cheap</span></div>
+      <p>Honest budget travel guides since 2019. Real costs, real experiences, zero fluff.</p>
+      <a class="footer-brand-email" href="mailto:hello@wandercheap.com">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span id="footer-email-display">hello@wandercheap.com</span>
+      </a>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li onclick="location.href='/destinations'">All Destinations</li>
+        <li onclick="location.href='/destinations'">Asia</li>
+        <li onclick="location.href='/destinations'">Europe</li>
+        <li onclick="location.href='/destinations'">Americas</li>
+        <li onclick="location.href='/destinations'">Caucasus</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Blog</h4>
+      <ul>
+        <li onclick="location.href='/blog'">All Posts</li>
+        <li onclick="location.href='/blog'">Budget Guides</li>
+        <li onclick="location.href='/blog'">Flight Deals</li>
+        <li onclick="location.href='/blog'">City Guides</li>
+        <li onclick="location.href='/gear'">Gear &amp; Resources</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <ul>
+        <li onclick="location.href='/about'">About</li>
+        <li onclick="location.href='/contact'">Contact</li>
+        <li onclick="location.href='/search'">Search</li>
+        <li onclick="location.href='/privacy'">Privacy &amp; Disclosure</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Social bar - populated by JS from API -->
+  <div class="footer-social" id="footer-social-bar" style="display:none">
+    <span class="footer-social-label">Follow along</span>
+    <div class="footer-social-links" id="footer-social-links"></div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-left">
+      &copy; <span id="footer-year">2025</span> WanderCheap &mdash; Budget travel for real people
+    </div>
+    <div class="footer-bottom-links">
+      <a href="/privacy">Privacy &amp; Disclosure</a>
+      <a href="/sitemap.xml">Sitemap</a>
+      <a href="/about">About</a>
+    </div>
+  </div>
+
+</footer>
+
+<script>
+/* ── Footer social links from API ── */
+(async function initFooter() {
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+  try {
+    const res  = await fetch('/api/settings/public');
+    const s    = await res.json();  // flat object, no .settings wrapper
+
+    if (s.author_email) {
+      const el = document.getElementById('footer-email-display');
+      const lk = el?.closest('a');
+      if (el) el.textContent = s.author_email;
+      if (lk) lk.href = 'mailto:' + s.author_email;
+    }
+
+    const socials = [
+      { key: 'social_instagram', label: 'Instagram', icon: '<path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>' },
+      { key: 'social_youtube',   label: 'YouTube',   icon: '<path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/>' },
+      { key: 'social_tiktok',    label: 'TikTok',    icon: '<path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/>' },
+      { key: 'social_twitter',   label: 'X / Twitter', icon: '<path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>' },
+      { key: 'social_pinterest', label: 'Pinterest', icon: '<path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.17 1.22-5.17s-.31-.63-.31-1.56c0-1.46.85-2.55 1.9-2.55.9 0 1.33.67 1.33 1.48 0 .9-.58 2.26-.87 3.51-.25 1.05.52 1.9 1.54 1.9 1.84 0 3.08-2.37 3.08-5.17 0-2.14-1.44-3.63-3.5-3.63-2.39 0-3.79 1.79-3.79 3.64 0 .72.28 1.49.62 1.91.07.08.08.15.06.24-.06.26-.2.84-.23.95-.04.15-.13.18-.3.11-1.13-.53-1.83-2.18-1.83-3.51 0-2.85 2.07-5.47 5.97-5.47 3.13 0 5.57 2.23 5.57 5.21 0 3.11-1.96 5.61-4.67 5.61-.91 0-1.77-.47-2.06-1.03l-.56 2.09c-.2.78-.75 1.75-1.12 2.34.85.26 1.74.4 2.67.4 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>'},
+      { key: 'social_facebook',  label: 'Facebook',  icon: '<path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>' },
+    ];
+
+    const active = socials.filter(s2 => s[s2.key] && s[s2.key].startsWith('http'));
+    if (active.length > 0) {
+      const bar   = document.getElementById('footer-social-bar');
+      const links = document.getElementById('footer-social-links');
+      if (bar && links) {
+        links.innerHTML = active.map(s2 => `
+          <a href="${s[s2.key]}" target="_blank" rel="noopener" class="footer-social-link" aria-label="${s2.label}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${s2.icon}</svg>
+            ${s2.label}
+          </a>`).join('');
+        bar.style.display = 'flex';
+      }
+    }
+  } catch(e) {}
+})();
+</script>
+
+<script src="/static/js/i18n.js"></script>
 <script src="/static/js/main.js"></script>
+<script src="/static/js/currency.js"></script>
 <script src="/static/js/api.js"></script>
 
 <div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#012A4A;color:rgba(255,255,255,.85);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;z-index:800;flex-wrap:wrap;border-top:2px solid #FFD166">
@@ -194,5 +276,184 @@ function acceptCookies() {
   document.getElementById('cookie-banner').style.display = 'none';
 }
 </script>
+
+<script>
+const API_BASE_HOME = window.location.origin;
+
+function escH(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ── Shimmer skeleton cards while loading ── */
+function showSkeletons(gridId, count) {
+  const grid = document.getElementById(gridId);
+  if (!grid) return;
+  grid.innerHTML = Array.from({length: count}, () => `
+    <div class="card-skeleton">
+      <div class="card-skeleton-img"></div>
+      <div class="card-skeleton-body">
+        <div class="card-skeleton-line medium"></div>
+        <div class="card-skeleton-line short"></div>
+        <div class="card-skeleton-line medium"></div>
+      </div>
+    </div>`).join('');
+}
+
+/* ── Build a featured post card — no emoji, rich gradient bg ── */
+function buildPostCard(p) {
+  const cat      = p.category || 'tips';
+  const hasPhoto = !!p.thumbnail_url;
+
+  // Always render the animated gradient bg — photo overlays on top of it
+  const imageArea = hasPhoto
+    ? `<img src="${escH(p.thumbnail_url)}" alt="${escH(p.title)}" loading="lazy"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .5s var(--ease)"
+           onerror="this.style.display='none'">`
+    : '';
+
+  // Title overlaid on the gradient when no photo
+  const overlayTitle = `
+    <div class="card-img-overlay" style="position:absolute;bottom:0;left:0;right:0;padding:1.4rem 1.5rem 1rem;background:linear-gradient(to top,rgba(10,22,40,.92) 0%,transparent 100%);z-index:3">
+      <span style="font-size:.62rem;text-transform:uppercase;letter-spacing:.14em;color:${getCatColour(cat)};font-weight:700;display:block;margin-bottom:.4rem">${cat.charAt(0).toUpperCase() + cat.slice(1)}</span>
+      <h3 style="font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;color:#fff;line-height:1.25;margin:0">${escH(p.title)}</h3>
+    </div>`;
+
+  return `
+    <a href="/post/${escH(p.slug)}" class="card" style="text-decoration:none">
+      <div class="card-img" data-cat="${escH(cat)}" style="position:relative;overflow:hidden">
+        <div class="card-img-bg"></div>
+        ${imageArea}
+        ${overlayTitle}
+        ${p.daily_budget ? `<span class="card-budget" style="z-index:4">${escH(p.daily_budget)}</span>` : ''}
+      </div>
+      <div class="card-body">
+        <p>${escH((p.excerpt || '').slice(0, 115))}${p.excerpt && p.excerpt.length > 115 ? '…' : ''}</p>
+        <div class="card-meta">
+          <span class="card-tag">${cat.charAt(0).toUpperCase() + cat.slice(1)}</span>
+          <span>${p.read_minutes || 5} min read</span>
+        </div>
+        <span class="card-arrow">Read guide →</span>
+      </div>
+    </a>`;
+}
+
+function getCatColour(cat) {
+  const colours = {
+    budget:'#FFD166', flights:'#C084FC', city:'#34D399',
+    gear:'#FB923C', tips:'#F87171', default:'#67E8F9'
+  };
+  return colours[cat] || colours.default;
+}
+
+/* ── Build a destination card ── */
+function buildDestCard(d) {
+  const region   = d.region || 'asia';
+  const hasPhoto = !!d.image_url;
+
+  const imageArea = hasPhoto
+    ? `<img src="${escH(d.image_url)}" alt="${escH(d.name)}" loading="lazy"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .5s var(--ease)"
+           onerror="this.style.display='none'">`
+    : '';
+
+  return `
+    <a href="/destinations" class="card" style="text-decoration:none">
+      <div class="card-img" data-cat="${escH(region)}" style="position:relative;overflow:hidden">
+        <div class="card-img-bg"></div>
+        ${imageArea}
+        ${inImageTitle}
+        <span class="card-region">${escH(region)}</span>
+        ${d.daily_budget ? `<span class="card-budget">${escH(d.daily_budget)}</span>` : ''}
+      </div>
+      <div class="card-body">
+        ${hasPhoto ? `<h3>${escH(d.name)}</h3>` : ''}
+        <p>${escH((d.description || '').slice(0, 115))}…</p>
+        <div class="card-meta">
+          <span class="card-tag">${d.guide_count || 0} guides</span>
+          <span>${escH(d.daily_budget || '')}</span>
+        </div>
+        <span class="card-arrow">Explore →</span>
+      </div>
+    </a>`;
+}
+
+/* ── Load featured posts ── */
+async function loadFeaturedPosts() {
+  const grid = document.getElementById('featured-posts-grid');
+  if (!grid) return;
+  showSkeletons('featured-posts-grid', 3);
+  try {
+    const res  = await fetch(`${API_BASE_HOME}/api/posts?featured=true&limit=3`);
+    const data = await res.json();
+    const posts = data.results || [];
+    grid.innerHTML = posts.length
+      ? posts.map(buildPostCard).join('')
+      : '';
+  } catch(e) { grid.innerHTML = ''; }
+}
+
+/* ── Load top destinations ── */
+async function loadTopDestinations() {
+  const grid = document.getElementById('top-dest-grid');
+  if (!grid) return;
+  showSkeletons('top-dest-grid', 3);
+  try {
+    const res   = await fetch(`${API_BASE_HOME}/api/destinations?limit=6`);
+    const data  = await res.json();
+    const dests = (data.results || []).filter(d => d.featured).slice(0, 3);
+    grid.innerHTML = dests.length
+      ? dests.map(buildDestCard).join('')
+      : '';
+  } catch(e) { grid.innerHTML = ''; }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadFeaturedPosts();
+  loadTopDestinations();
+  loadHomepageGear();
+});
+
+async function loadHomepageGear() {
+  const grid = document.getElementById('homepage-gear-grid');
+  if (!grid) return;
+  try {
+    const res  = await fetch('/api/settings/gear');
+    const data = await res.json();
+    const gear = data.gear || {};
+    // Pick 3 items: one from bags, one from tech, one from insurance/health
+    const picks = [
+      ...(gear.bags   || []).filter(g => g.badge).slice(0,1),
+      ...(gear.tech   || []).filter(g => g.badge).slice(0,1),
+      ...(gear.insurance || gear.health || []).filter(g => g.badge).slice(0,1),
+    ].slice(0,3);
+    if (!picks.length) { grid.style.display='none'; return; }
+    grid.innerHTML = picks.map(g => buildGearCard(g)).join('');
+  } catch(e) { grid.style.display='none'; }
+}
+
+function buildGearCard(g) {
+  const stars = '★'.repeat(Math.min(5,Math.round(g.rating||4)));
+  const badge = g.badge ? `<span class="card-region" style="z-index:2;background:var(--coral)">${escH(g.badge)}</span>` : '';
+  const hasPhoto = !!g.image_url;
+  return `<a href="/gear" class="card" style="text-decoration:none">
+    <div class="card-img" data-cat="${escH(g.category||'gear')}" style="position:relative;overflow:hidden">
+      <div class="card-img-bg"></div>
+      ${hasPhoto ? `<img src="${escH(g.image_url)}" alt="${escH(g.name)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1">` : ''}
+      <div class="card-img-overlay" style="position:absolute;bottom:0;left:0;right:0;padding:1.2rem 1.5rem .8rem;background:linear-gradient(to top,rgba(10,22,40,.92),transparent);z-index:3">
+        <span style="font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;color:var(--sun);font-weight:700;display:block;margin-bottom:.3rem">${escH(g.category||'gear')}</span>
+        <h3 style="font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;color:#fff;line-height:1.2;margin:0">${escH(g.name)}</h3>
+      </div>
+      ${badge}
+    </div>
+    <div class="card-body">
+      <p>${escH((g.description||'').slice(0,100))}${g.description && g.description.length>100?'…':''}</p>
+      <div class="card-meta">
+        <span style="color:var(--ocean);font-weight:700">${escH(g.price_range||'')}</span>
+        <span style="color:var(--sun)">${stars}</span>
+      </div>
+      <span class="card-arrow">View gear →</span>
+    </div>
+  </a>`;
+}
+</script>
+<script src="/static/js/widgets.js"></script>
 </body>
 </html>

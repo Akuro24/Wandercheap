@@ -37,7 +37,7 @@ def list_destinations():
 
     where = " AND ".join(conditions)
     sql   = f"""
-        SELECT id, slug, name, country_code, region, emoji,
+        SELECT id, slug, name, country_code, region, emoji, image_url,
                daily_budget, budget_usd, description, guide_count, featured
         FROM destinations
         WHERE {where}

@@ -103,3 +103,45 @@ def me():
     if session.get('admin_logged_in'):
         return jsonify(logged_in=True, username=session.get('admin_username', 'admin'))
     return jsonify(logged_in=False)
+
+
+@auth_bp.route('/reset-password', methods=['POST', 'OPTIONS'])
+def reset_password():
+    """
+    Emergency password reset — requires the OLD password to set a new one.
+    POST { username, old_password, new_password }
+    """
+    if request.method == 'OPTIONS':
+        return '', 204
+
+    data         = request.get_json(silent=True) or {}
+    username     = data.get('username', '').strip().lower()
+    old_password = data.get('old_password', '')
+    new_password = data.get('new_password', '')
+
+    if len(new_password) < 8:
+        return jsonify(success=False, error='New password must be at least 8 characters.'), 422
+
+    stored_user = query("SELECT value FROM settings WHERE key='admin_username'", one=True)
+    stored_hash = query("SELECT value FROM settings WHERE key='admin_password_hash'", one=True)
+    stored_salt = query("SELECT value FROM settings WHERE key='admin_salt'", one=True)
+
+    if not stored_user or not stored_hash or not stored_salt:
+        return jsonify(success=False, error='No admin account found. Run setup_admin.py first.'), 403
+
+    # Verify old credentials
+    if not secrets.compare_digest(username, stored_user['value']):
+        return jsonify(success=False, error='Invalid credentials.'), 401
+
+    old_expected = _hash_password(old_password, stored_salt['value'])
+    if not secrets.compare_digest(old_expected, stored_hash['value']):
+        return jsonify(success=False, error='Current password is incorrect.'), 401
+
+    # Set new password
+    new_salt = secrets.token_hex(16)
+    new_hash = _hash_password(new_password, new_salt)
+    mutate("INSERT OR REPLACE INTO settings(key,value) VALUES('admin_password_hash',?)", (new_hash,))
+    mutate("INSERT OR REPLACE INTO settings(key,value) VALUES('admin_salt',?)", (new_salt,))
+
+    session.clear()  # Force re-login
+    return jsonify(success=True, message='Password updated. Please log in with your new password.')

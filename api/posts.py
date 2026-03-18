@@ -56,7 +56,7 @@ def list_posts():
     where = " AND ".join(conditions)
     sql   = f"""
         SELECT id, slug, title, subtitle, category, region, country,
-               emoji, author, read_minutes, excerpt, daily_budget,
+               emoji, thumbnail_url, author, read_minutes, excerpt, daily_budget,
                featured, views, created_at
         FROM posts
         WHERE {where}

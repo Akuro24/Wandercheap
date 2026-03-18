@@ -203,6 +203,18 @@ def _render_post(p):
           <div class="cards-grid">{cards}</div>
         </div>"""
 
+    author_initial = (author or 'B')[0].upper()
+
+    # Cover media
+    thumb   = p.get('thumbnail_url', '') or ''
+    vid     = p.get('cover_video', '') or ''
+    if vid:
+        cover_media = f'<video src="{vid}" autoplay muted loop playsinline class="post-hero-video"></video>'
+    elif thumb:
+        cover_media = f'<img src="{thumb}" alt="{title}" class="post-hero-image" loading="eager">'
+    else:
+        cover_media = ''
+
     body_html = f"""
 <div class="read-progress" id="read-progress"></div>
 <a class="post-back" href="/blog">← Back to Blog</a>
@@ -216,10 +228,11 @@ def _render_post(p):
   {f'<p class="post-hero-sub">{subtitle}</p>' if subtitle else ''}
   {f'<p class="post-hero-sub">{excerpt}</p>' if excerpt and not subtitle else ''}
   <div class="post-author">
-    <div class="post-author-avatar">{author[0].upper()}</div>
+    <div class="post-author-avatar">{author_initial}</div>
     <div><strong>{author}</strong><span>WanderCheap · Budget traveller since 2019</span></div>
   </div>
 </div>
+{cover_media}
 <div class="post-body-wrap">
   <article class="post-body">
     {body}
@@ -250,6 +263,10 @@ def _render_post(p):
 </div>"""
 
     full_title = f"{title} | WanderCheap"
+    body_html  = body_html.format(
+        author=author, author_initial=author_initial,
+        cover_media=cover_media
+    )
     return _shell(full_title, excerpt or subtitle, body_html, f'/post/{slug}', 'article')
 
 
@@ -361,42 +378,122 @@ loadSearchData();
 
 def _footer_html():
     return """
-<div class="social-footer">
-  <p class="social-footer-label">Follow Brandon on</p>
-  <div class="social-links">
-    <a href="YOUR_INSTAGRAM_URL" target="_blank" rel="noopener" class="social-link instagram"><span class="sicon">📸</span><span>Instagram</span></a>
-    <a href="YOUR_YOUTUBE_URL"   target="_blank" rel="noopener" class="social-link youtube"><span class="sicon">▶</span><span>YouTube</span></a>
-    <a href="YOUR_TIKTOK_URL"    target="_blank" rel="noopener" class="social-link tiktok"><span class="sicon">🎵</span><span>TikTok</span></a>
-    <a href="YOUR_TWITTER_URL"   target="_blank" rel="noopener" class="social-link twitter"><span class="sicon">𝕏</span><span>Twitter / X</span></a>
-    <a href="YOUR_PINTEREST_URL" target="_blank" rel="noopener" class="social-link pinterest"><span class="sicon">📌</span><span>Pinterest</span></a>
-    <a href="YOUR_FACEBOOK_URL"  target="_blank" rel="noopener" class="social-link facebook"><span class="sicon">f</span><span>Facebook</span></a>
+<footer class="site-footer" id="site-footer">
+
+  <!-- Newsletter strip -->
+  <div class="footer-nl">
+    <div class="footer-nl-text">
+      <h3>Get the best deals in your inbox</h3>
+      <p>Weekly budget guides, flight deals, and honest reviews. No spam — ever.</p>
+    </div>
+    <div class="footer-nl-form">
+      <input type="email" id="footer-email" placeholder="your@email.com">
+      <button onclick="subscribeNewsletter('footer')">Subscribe</button>
+    </div>
   </div>
-  <p class="social-footer-tagline">Real budget travel every week 🌍 · <a href="mailto:hello@wandercheap.com">hello@wandercheap.com</a></p>
-</div>
-<footer>
-  <div>
-    <div class="footer-logo">Wander<span>Cheap</span></div>
-    <p>Honest budget travel since 2019. Real costs, zero fluff.</p>
+
+  <!-- Main grid -->
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-logo">Wander<span>Cheap</span></div>
+      <p>Honest budget travel guides since 2019. Real costs, real experiences, zero fluff.</p>
+      <a class="footer-brand-email" href="mailto:hello@wandercheap.com">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span id="footer-email-display">hello@wandercheap.com</span>
+      </a>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li onclick="location.href='/destinations'">All Destinations</li>
+        <li onclick="location.href='/destinations'">Asia</li>
+        <li onclick="location.href='/destinations'">Europe</li>
+        <li onclick="location.href='/destinations'">Americas</li>
+        <li onclick="location.href='/destinations'">Caucasus</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Blog</h4>
+      <ul>
+        <li onclick="location.href='/blog'">All Posts</li>
+        <li onclick="location.href='/blog'">Budget Guides</li>
+        <li onclick="location.href='/blog'">Flight Deals</li>
+        <li onclick="location.href='/blog'">City Guides</li>
+        <li onclick="location.href='/gear'">Gear &amp; Resources</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <ul>
+        <li onclick="location.href='/about'">About</li>
+        <li onclick="location.href='/contact'">Contact</li>
+        <li onclick="location.href='/search'">Search</li>
+        <li onclick="location.href='/privacy'">Privacy &amp; Disclosure</li>
+      </ul>
+    </div>
   </div>
-  <div><h4>Explore</h4><ul>
-    <li onclick="location.href='/destinations'">Destinations</li>
-    <li onclick="location.href='/blog'">Blog</li>
-    <li onclick="location.href='/gear'">Gear &amp; Resources</li>
-  </ul></div>
-  <div><h4>Info</h4><ul>
-    <li onclick="location.href='/about'">About Brandon</li>
-    <li onclick="location.href='/contact'">Contact</li>
-    <li onclick="location.href='/privacy'">Privacy &amp; Disclosure</li>
-    <li onclick="location.href='/search'">Search</li>
-  </ul></div>
-  <div><h4>Tools Used</h4><ul>
-    <li><a href="https://kiwi.tpo.lu/x91Fgm03"               target="_blank">Kiwi.com Flights</a></li>
-    <li><a href="https://www.trip.com/t/D7h96HY9wT2"          target="_blank">Trip.com Hotels</a></li>
-    <li><a href="https://airalo.tpo.lu/fCHtQrfe"              target="_blank">Airalo eSIM</a></li>
-    <li><a href="https://klook.tpo.lu/xh2cAmGk"               target="_blank">Klook Activities</a></li>
-  </ul></div>
+
+  <!-- Social bar - populated by JS from API -->
+  <div class="footer-social" id="footer-social-bar" style="display:none">
+    <span class="footer-social-label">Follow along</span>
+    <div class="footer-social-links" id="footer-social-links"></div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-left">
+      &copy; <span id="footer-year">2025</span> WanderCheap &mdash; Budget travel for real people
+    </div>
+    <div class="footer-bottom-links">
+      <a href="/privacy">Privacy &amp; Disclosure</a>
+      <a href="/sitemap.xml">Sitemap</a>
+      <a href="/about">About</a>
+    </div>
+  </div>
+
 </footer>
-<div class="footer-bottom">© 2025 WanderCheap · <a href="/privacy">Disclosure</a> · Built with ❤ on the road</div>"""
+
+<script>
+/* ── Footer social links from API ── */
+(async function initFooter() {
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+  try {
+    const res  = await fetch('/api/settings/public');
+    const s    = await res.json();  // flat object, no .settings wrapper
+
+    if (s.author_email) {
+      const el = document.getElementById('footer-email-display');
+      const lk = el?.closest('a');
+      if (el) el.textContent = s.author_email;
+      if (lk) lk.href = 'mailto:' + s.author_email;
+    }
+
+    const socials = [
+      { key: 'social_instagram', label: 'Instagram', icon: '<path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>' },
+      { key: 'social_youtube',   label: 'YouTube',   icon: '<path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/>' },
+      { key: 'social_tiktok',    label: 'TikTok',    icon: '<path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/>' },
+      { key: 'social_twitter',   label: 'X / Twitter', icon: '<path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>' },
+      { key: 'social_pinterest', label: 'Pinterest', icon: '<path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.17 1.22-5.17s-.31-.63-.31-1.56c0-1.46.85-2.55 1.9-2.55.9 0 1.33.67 1.33 1.48 0 .9-.58 2.26-.87 3.51-.25 1.05.52 1.9 1.54 1.9 1.84 0 3.08-2.37 3.08-5.17 0-2.14-1.44-3.63-3.5-3.63-2.39 0-3.79 1.79-3.79 3.64 0 .72.28 1.49.62 1.91.07.08.08.15.06.24-.06.26-.2.84-.23.95-.04.15-.13.18-.3.11-1.13-.53-1.83-2.18-1.83-3.51 0-2.85 2.07-5.47 5.97-5.47 3.13 0 5.57 2.23 5.57 5.21 0 3.11-1.96 5.61-4.67 5.61-.91 0-1.77-.47-2.06-1.03l-.56 2.09c-.2.78-.75 1.75-1.12 2.34.85.26 1.74.4 2.67.4 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>'},
+      { key: 'social_facebook',  label: 'Facebook',  icon: '<path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>' },
+    ];
+
+    const active = socials.filter(s2 => s[s2.key] && s[s2.key].startsWith('http'));
+    if (active.length > 0) {
+      const bar   = document.getElementById('footer-social-bar');
+      const links = document.getElementById('footer-social-links');
+      if (bar && links) {
+        links.innerHTML = active.map(s2 => `
+          <a href="${s[s2.key]}" target="_blank" rel="noopener" class="footer-social-link" aria-label="${s2.label}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${s2.icon}</svg>
+            ${s2.label}
+          </a>`).join('');
+        bar.style.display = 'flex';
+      }
+    }
+  } catch(e) {}
+})();
+</script>
+"""
 
 
 def _privacy_content():
@@ -425,6 +522,24 @@ def _privacy_content():
   <p>For any privacy-related questions: <a href="mailto:hello@wandercheap.com">hello@wandercheap.com</a></p>
 </div>"""
 
+
+
+@pages_bp.route('/currency')
+def currency_page():
+    body = '''
+<div class="dest-hero fade-in" style="min-height:auto;padding-bottom:3rem">
+  <div class="post-hero-meta"><span class="post-cat-tag">Travel Tool</span></div>
+  <h1>Currency <em style="color:var(--sun);font-style:italic;font-weight:300">Converter</em></h1>
+  <p>Live exchange rates for 50+ currencies. Updated every 6 hours.</p>
+</div>
+<div class="about-body" style="max-width:900px">
+  <div id="currency-converter"></div>
+</div>'''
+    return Response(_shell(
+        'Currency Converter | WanderCheap',
+        'Convert between 50+ currencies with live exchange rates. Essential for budget travellers.',
+        body, '/currency'
+    ), mimetype='text/html')
 
 # ── Sitemap ────────────────────────────────────────────
 @pages_bp.route('/sitemap.xml')

@@ -107,9 +107,9 @@ def create_post():
     row_id = mutate("""
         INSERT INTO posts
             (slug, title, subtitle, category, region, country, emoji,
-             author, read_minutes, excerpt, body_html, daily_budget,
-             published, featured)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+             thumbnail_url, cover_video, author, read_minutes, excerpt,
+             body_html, daily_budget, published, featured)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     """, (
         slug,
         title,
@@ -118,6 +118,8 @@ def create_post():
         d.get('region', ''),
         d.get('country', ''),
         d.get('emoji', '✈️'),
+        d.get('thumbnail_url', ''),
+        d.get('cover_video', ''),
         d.get('author', 'Brandon'),
         int(d.get('read_minutes', 5)),
         d.get('excerpt', ''),
@@ -153,8 +155,8 @@ def update_post(post_id):
     params = []
     allowed = [
         'title', 'subtitle', 'slug', 'category', 'region', 'country',
-        'emoji', 'author', 'read_minutes', 'excerpt', 'body_html',
-        'daily_budget', 'published', 'featured'
+        'emoji', 'thumbnail_url', 'cover_video', 'author', 'read_minutes',
+        'excerpt', 'body_html', 'daily_budget', 'published', 'featured'
     ]
     for key in allowed:
         if key in d:
@@ -217,14 +219,15 @@ def create_destination():
     slug = d.get('slug') or _slug(name)
     row_id = mutate("""
         INSERT INTO destinations
-            (slug, name, country_code, region, emoji, daily_budget,
+            (slug, name, country_code, region, emoji, image_url, daily_budget,
              budget_usd, description, guide_count, featured)
-        VALUES (?,?,?,?,?,?,?,?,?,?)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?)
     """, (
         slug, name,
         d.get('country_code', ''),
         d.get('region', 'asia'),
         d.get('emoji', '🌍'),
+        d.get('image_url', ''),
         d.get('daily_budget', ''),
         int(d.get('budget_usd', 0)),
         d.get('description', ''),
@@ -281,13 +284,14 @@ def create_gear():
     d = request.get_json(silent=True) or {}
     row_id = mutate("""
         INSERT INTO gear_items
-            (name, category, emoji, price_range, description,
+            (name, category, emoji, image_url, price_range, description,
              affiliate_url, affiliate_partner, rating, badge, badge_class, sort_order, active)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,1)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,1)
     """, (
         d.get('name', ''),
         d.get('category', 'bags'),
         d.get('emoji', '🎒'),
+        d.get('image_url', ''),
         d.get('price_range', ''),
         d.get('description', ''),
         d.get('affiliate_url', ''),
@@ -305,7 +309,7 @@ def create_gear():
 @login_required
 def update_gear(item_id):
     d = request.get_json(silent=True) or {}
-    allowed = ['name', 'category', 'emoji', 'price_range', 'description',
+    allowed = ['name', 'category', 'emoji', 'image_url', 'price_range', 'description',
                'affiliate_url', 'affiliate_partner', 'rating',
                'badge', 'badge_class', 'sort_order', 'active']
     fields, params = [], []
@@ -511,8 +515,11 @@ def change_credentials():
 def get_api_keys():
     safe_keys = ['ga_tracking_id', 'emailjs_service', 'emailjs_template',
                  'emailjs_public', 'kiwi_partner_id', 'site_name',
-                 'site_tagline', 'author_name', 'author_email',
-                 'posts_per_page', 'cache_ttl_hours']
+                 'site_tagline', 'author_name', 'author_email', 'author_bio',
+                 'posts_per_page', 'cache_ttl_hours', 'countries_count',
+                 'years_traveling', 'trips_count',
+                 'social_instagram', 'social_youtube', 'social_tiktok',
+                 'social_twitter', 'social_pinterest', 'social_facebook']
     rows = query("SELECT key, value, updated_at FROM settings WHERE key IN ({})".format(
         ','.join('?' * len(safe_keys))
     ), safe_keys)
@@ -528,7 +535,11 @@ def update_api_keys():
     d = request.get_json(silent=True) or {}
     allowed = ['ga_tracking_id', 'emailjs_service', 'emailjs_template',
                'emailjs_public', 'kiwi_api_key', 'kiwi_partner_id',
-               'site_name', 'site_tagline', 'author_name', 'author_email']
+               'site_name', 'site_tagline', 'author_name', 'author_email', 'author_bio',
+               'countries_count', 'years_traveling', 'trips_count',
+               'social_instagram', 'social_youtube', 'social_tiktok',
+               'social_twitter', 'social_pinterest', 'social_facebook',
+               'exchange_api_key']
     updated = []
     for key in allowed:
         if key in d and d[key]:
@@ -597,3 +608,12 @@ def quick_stats():
         draft_posts     = drafts['n'] if drafts else 0,
         subscribers     = subs['n'] if subs else 0,
     )
+
+
+# ── Affiliate stats proxy (admin) ──────────────────────
+@admin_bp.route('/affiliate/stats', methods=['GET'])
+@login_required
+def affiliate_stats_admin():
+    """Proxy to affiliate blueprint with admin auth."""
+    from api.affiliate import affiliate_stats
+    return affiliate_stats()

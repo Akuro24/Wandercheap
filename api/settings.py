@@ -15,10 +15,11 @@ settings_bp = Blueprint('settings', __name__)
 
 # Keys safe to expose publicly
 PUBLIC_KEYS = {
-    'site_name', 'site_tagline', 'author_name',
-    'ga_tracking_id', 'emailjs_public',
-    'emailjs_service', 'emailjs_template',
-    'posts_per_page',
+    'site_name', 'site_tagline', 'author_name', 'author_email', 'author_bio',
+    'ga_tracking_id', 'emailjs_public', 'emailjs_service', 'emailjs_template',
+    'posts_per_page', 'countries_count', 'years_traveling', 'trips_count',
+    'social_instagram', 'social_youtube', 'social_tiktok',
+    'social_twitter', 'social_pinterest', 'social_facebook',
 }
 
 
@@ -52,7 +53,7 @@ def update_setting(key):
 def all_gear():
     """Return all active gear items grouped by category."""
     items = query(
-        """SELECT id, name, category, emoji, price_range, description,
+        """SELECT id, name, category, emoji, image_url, price_range, description,
                   affiliate_url, affiliate_partner, rating, badge, badge_class
            FROM gear_items
            WHERE active = 1
@@ -70,7 +71,7 @@ def all_gear():
 @settings_bp.route('/gear/<category>', methods=['GET'])
 def gear_by_category(category):
     items = query(
-        """SELECT id, name, category, emoji, price_range, description,
+        """SELECT id, name, category, emoji, image_url, price_range, description,
                   affiliate_url, affiliate_partner, rating, badge, badge_class
            FROM gear_items
            WHERE active = 1 AND category = ?

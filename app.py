@@ -38,6 +38,10 @@ from api.settings     import settings_bp
 from api.pages        import pages_bp
 from api.auth         import auth_bp
 from api.admin        import admin_bp
+from api.upload       import upload_bp
+from api.affiliate    import affiliate_bp
+from api.currency     import currency_bp
+from api.i18n         import i18n_bp
 
 app.register_blueprint(posts_bp,      url_prefix='/api/posts')
 app.register_blueprint(dest_bp,       url_prefix='/api/destinations')
@@ -46,6 +50,10 @@ app.register_blueprint(contact_bp,    url_prefix='/api/contact')
 app.register_blueprint(newsletter_bp, url_prefix='/api/newsletter')
 app.register_blueprint(analytics_bp,  url_prefix='/api/analytics')
 app.register_blueprint(settings_bp,   url_prefix='/api/settings')
+app.register_blueprint(upload_bp,     url_prefix='/api/upload')
+app.register_blueprint(affiliate_bp,  url_prefix='/api/affiliate')
+app.register_blueprint(currency_bp,   url_prefix='/api/currency')
+app.register_blueprint(i18n_bp,       url_prefix='/api/i18n')
 app.register_blueprint(auth_bp,       url_prefix='/admin/auth')
 app.register_blueprint(admin_bp,      url_prefix='/admin')
 app.register_blueprint(pages_bp,      url_prefix='')   # must be last

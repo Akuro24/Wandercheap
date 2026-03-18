@@ -35,125 +35,220 @@
 <a href="#main-content" class="skip-link">Skip to content</a>
 <nav id="main-nav">
   <div class="logo" onclick="location.href='/'">Wander<span>Cheap</span><small>Budget Travel Blog</small></div>
-  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/destinations">Destinations</a></li><li><a href="/blog">Blog</a></li><li><a href="/gear" class="active">Gear</a></li><li><a href="/about">About</a></li>
+  <ul class="nav-links"><li><a href="/" data-i18n="nav.home">Home</a></li><li><a href="/destinations" data-i18n="nav.destinations">Destinations</a></li><li><a href="/blog" data-i18n="nav.blog">Blog</a></li><li><a href="/gear" class="active">Gear</a></li><li><a href="/about" data-i18n="nav.about">About</a></li>
     <li><a href="/contact" class="nav-cta">Contact</a></li><li><a href="/blog" class="nav-cta">Start Reading</a></li></ul>
+  <div class="lang-switcher" id="lang-switcher"></div>
   <div class="nav-ham" onclick="toggleMobile()"><span></span><span></span><span></span></div>
 </nav>
-<div class="mobile-menu" id="mobile-menu"><a href="/">Home</a><a href="/destinations">Destinations</a><a href="/blog">Blog</a><a href="/gear">Gear</a><a href="/about">About</a></div>
-<div id="main-content" class="gear-hero fade-in">
-  <div><h1>Gear &amp; <em>Resources</em></h1><p>Everything I actually travel with — tested across 48 countries. No sponsored nonsense. Just what earns its place in my 38L bag.</p>
-  <div class="gear-disclaimer"><strong>Honest note:</strong> Some links are affiliate links. I earn a small commission if you buy — at zero extra cost to you. I only list things I own and use.</div></div>
-  <div class="gear-stats-grid"><div class="gsb"><strong>48</strong><span>Countries tested</span></div><div class="gsb"><strong>6yr</strong><span>On the road</span></div><div class="gsb"><strong>38L</strong><span>Bag size</span></div><div class="gsb"><strong>$0</strong><span>Checked bags</span></div></div>
-</div>
-<div class="gear-tabs-bar">
-  <button class="gtab active" onclick="switchGear(this,'t-bags')">Bags &amp; Packing</button>
-  <button class="gtab" onclick="switchGear(this,'t-tech')">Tech &amp; Electronics</button>
-  <button class="gtab" onclick="switchGear(this,'t-booking')">Booking Tools</button>
-  <button class="gtab" onclick="switchGear(this,'t-health')">Health &amp; Safety</button>
-  <button class="gtab" onclick="switchGear(this,'t-list')">Full Packing List</button>
-</div>
-<div class="gear-content">
-<div class="gear-sec active" id="t-bags">
-  <h2 class="gear-sec-title">Bags &amp; Packing</h2><p class="gear-sec-sub">Carry-on only travel is the single biggest upgrade to any trip.</p>
-  <div class="gear-grid">
-    <div class="gc"><div class="gc-top">🎒<span class="gbadge bp">My Pick</span></div><div class="gc-body"><h3>Osprey Farpoint 40</h3><div class="gc-price">~$160</div><p>The gold standard. Hip belt tucks away for hostel lockers. Fits every carry-on gauge. 3 years, still perfect.</p><div class="gc-foot"><span class="stars">★★★★★</span><a class="gl" href="https://www.rei.com" target="_blank">Shop REI →</a></div></div></div>
-    <div class="gc"><div class="gc-top">🧳<span class="gbadge bb">Budget</span></div><div class="gc-body"><h3>Tortuga Setout 35L</h3><div class="gc-price">~$130</div><p>Opens like a suitcase. Great for mixing work and travel. Slightly more structured than the Farpoint.</p><div class="gc-foot"><span class="stars">★★★★☆</span><a class="gl" href="https://www.amazon.com" target="_blank">Shop Amazon →</a></div></div></div>
-    <div class="gc"><div class="gc-top">👜</div><div class="gc-body"><h3>Tom Bihn Daylight</h3><div class="gc-price">~$75 · Day bag</div><p>Packs flat inside the Farpoint. Lightweight, indestructible, doesn't scream tourist.</p><div class="gc-foot"><span class="stars">★★★★★</span><a class="gl" href="https://www.tombihn.com" target="_blank">Tom Bihn →</a></div></div></div>
-    <div class="gc"><div class="gc-top">🗜️<span class="gbadge bb">Budget</span></div><div class="gc-body"><h3>Eagle Creek Packing Cubes</h3><div class="gc-price">~$35 set</div><p>Three cubes: clothes, accessories, cables. Never dig through your bag again.</p><div class="gc-foot"><span class="stars">★★★★★</span><a class="gl" href="https://www.amazon.com" target="_blank">Shop Amazon →</a></div></div></div>
-    <div class="gc"><div class="gc-top">🔒</div><div class="gc-body"><h3>Pacsafe Coversafe X75</h3><div class="gc-price">~$30</div><p>Hidden waist wallet worn under clothes. Pickpocket-proof. Worth every cent in crowded cities.</p><div class="gc-foot"><span class="stars">★★★★☆</span><a class="gl" href="https://www.amazon.com" target="_blank">Shop Amazon →</a></div></div></div>
-    <div class="gc"><div class="gc-top">🧴</div><div class="gc-body"><h3>Matador FlatPak Toiletry</h3><div class="gc-price">~$40</div><p>Rolls flat, hangs in hostel bathrooms, TSA-approved. Replaced three cheaper bags.</p><div class="gc-foot"><span class="stars">★★★★★</span><a class="gl" href="https://www.rei.com" target="_blank">Shop REI →</a></div></div></div>
+<div class="mobile-menu" id="mobile-menu"><a href="/" data-i18n="nav.home">Home</a><a href="/destinations" data-i18n="nav.destinations">Destinations</a><a href="/blog" data-i18n="nav.blog">Blog</a><a href="/gear" data-i18n="nav.gear">Gear</a><a href="/about" data-i18n="nav.about">About</a></div>
+
+<div id="main-content">
+
+<!-- ══ GEAR HERO ══════════════════════════════════════════ -->
+<div class="gear-hero">
+  <div class="gear-hero-text">
+    <p class="eyebrow" data-i18n="gear.eyebrow">Tried & tested across 48 countries</p>
+    <h1 data-i18n-html="gear.h1">Gear &amp; <em>Resources</em></h1>
+    <p data-i18n="gear.sub">Everything I actually travel with — honest reviews, real affiliate links, zero sponsorships.</p>
+  </div>
+  <div class="gear-hero-stats">
+    <div class="gear-stat"><div class="gear-stat-num" id="gear-total-count">34</div><div class="gear-stat-label">Items reviewed</div></div>
+    <div class="gear-stat"><div class="gear-stat-num">48</div><div class="gear-stat-label">Countries tested</div></div>
+    <div class="gear-stat"><div class="gear-stat-num">6+</div><div class="gear-stat-label">Years on the road</div></div>
   </div>
 </div>
-<div class="gear-sec" id="t-tech">
-  <h2 class="gear-sec-title">Tech &amp; Electronics</h2><p class="gear-sec-sub">Under 1.5kg of tech for any trip length.</p>
-  <div class="gear-grid">
-    <div class="gc"><div class="gc-top">🔌<span class="gbadge bp">My Pick</span></div><div class="gc-body"><h3>Anker 65W Nano Charger</h3><div class="gc-price">~$28</div><p>Charges laptop, phone, and tablet from one wall plug. Tiny enough to forget it's there.</p><div class="gc-foot"><span class="stars">★★★★★</span><a class="gl" href="https://www.amazon.com" target="_blank">Shop Amazon →</a></div></div></div>
-    <div class="gc"><div class="gc-top">🌍<span class="gbadge bp">My Pick</span></div><div class="gc-body"><h3>Airalo eSIM</h3><div class="gc-price">From $4</div><p>Buy before you land, connected the moment you step off the plane. 190+ countries. No SIM queue ever again.</p><div class="gc-foot"><span class="stars">★★★★★</span><a class="gl" href="https://airalo.tpo.lu/fCHtQrfe" target="_blank">Get Airalo →</a></div></div></div>
-    <div class="gc"><div class="gc-top">🔋</div><div class="gc-body"><h3>Anker PowerCore 10000</h3><div class="gc-price">~$22</div><p>Two full phone charges. Airline-safe. 4 years without a single failure on long travel days.</p><div class="gc-foot"><span class="stars">★★★★★</span><a class="gl" href="https://www.amazon.com" target="_blank">Shop Amazon →</a></div></div></div>
-    <div class="gc"><div class="gc-top">🎧<span class="gbadge bpr">Premium</span></div><div class="gc-body"><h3>Sony WH-1000XM5</h3><div class="gc-price">~$280</div><p>Transforms overnight buses and 12-hour flights. Worth every cent if you travel more than twice a year.</p><div class="gc-foot"><span class="stars">★★★★★</span><a class="gl" href="https://www.amazon.com" target="_blank">Shop Amazon →</a></div></div></div>
-    <div class="gc"><div class="gc-top">🌐<span class="gbadge bp">My Pick</span></div><div class="gc-body"><h3>NordVPN</h3><div class="gc-price">~$3.50/mo</div><p>Encrypt hostel WiFi, access home streaming from anywhere. Get the 2-year plan for the best rate.</p><div class="gc-foot"><span class="stars">★★★★☆</span><a class="gl" href="https://nordvpn.tpo.lu/3EEjmiyF" target="_blank">Get NordVPN →</a></div></div></div>
-    <div class="gc"><div class="gc-top">🔑</div><div class="gc-body"><h3>Tile Mate Tracker</h3><div class="gc-price">~$25</div><p>Clip inside your bag. Ring it from your phone if stolen. Simple, cheap hostel-locker peace of mind.</p><div class="gc-foot"><span class="stars">★★★★☆</span><a class="gl" href="https://www.amazon.com" target="_blank">Shop Amazon →</a></div></div></div>
+
+<!-- ══ GEAR TABS ═══════════════════════════════════════════ -->
+<div class="gear-tabs-wrap">
+  <div class="gear-tabs" id="gear-tabs">
+    <button class="gear-tab active" onclick="showGearTab('bags', this)" data-i18n="gear.tab.bags">Bags &amp; Packing</button>
+    <button class="gear-tab" onclick="showGearTab('tech', this)" data-i18n="gear.tab.tech">Tech &amp; Electronics</button>
+    <button class="gear-tab" onclick="showGearTab('booking', this)" data-i18n="gear.tab.booking">Booking Tools</button>
+    <button class="gear-tab" onclick="showGearTab('health', this)" data-i18n="gear.tab.health">Health &amp; Safety</button>
+    <button class="gear-tab" onclick="showGearTab('insurance', this)" data-i18n="gear.tab.insurance">Insurance &amp; Money</button>
+    <button class="gear-tab" onclick="showGearTab('list', this)" data-i18n="gear.tab.list">Full List</button>
   </div>
 </div>
-<div class="gear-sec" id="t-booking">
-  <h2 class="gear-sec-title">Booking Tools</h2><p class="gear-sec-sub">The exact platforms I use for every trip — genuinely recommended.</p>
-  <div class="res-list">
-    <div class="ri" onclick="window.open('https://kiwi.tpo.lu/x91Fgm03','_blank')"><div class="ri-icon">✈️</div><div><div class="ri-cat">Flights</div><h4>Kiwi.com</h4><p>Multi-airline routing saves $100–300 vs standard search. Nomad tool builds entire circuit itineraries.</p></div><a href="https://kiwi.tpo.lu/x91Fgm03" target="_blank" class="btn btn-primary btn-sm">Search →</a></div>
-    <div class="ri" onclick="window.open('https://www.trip.com/t/D7h96HY9wT2','_blank')"><div class="ri-icon">🏨</div><div><div class="ri-cat">Hotels &amp; Stays</div><h4>Trip.com</h4><p>Best for budget hotels and guesthouses in Asia. Flash deals, free cancellation options, strong mobile app.</p></div><a href="https://www.trip.com/t/D7h96HY9wT2" target="_blank" class="btn btn-primary btn-sm">Book →</a></div>
-    <div class="ri" onclick="window.open('https://klook.tpo.lu/xh2cAmGk','_blank')"><div class="ri-icon">🎡</div><div><div class="ri-cat">Tours &amp; Activities</div><h4>Klook</h4><p>15–25% cheaper than booking at the guesthouse desk. Verified operators and instant mobile vouchers.</p></div><a href="https://klook.tpo.lu/xh2cAmGk" target="_blank" class="btn btn-primary btn-sm">Browse →</a></div>
-    <div class="ri" onclick="window.open('https://airalo.tpo.lu/fCHtQrfe','_blank')"><div class="ri-icon">📱</div><div><div class="ri-cat">Mobile Data</div><h4>Airalo eSIM</h4><p>Buy before you land, activate on the plane. 190+ countries from $4. Replaces airport SIM queues.</p></div><a href="https://airalo.tpo.lu/fCHtQrfe" target="_blank" class="btn btn-primary btn-sm">Get eSIM →</a></div>
-    <div class="ri" onclick="window.open('https://airhelp.tpo.lu/W5fXJWaH','_blank')"><div class="ri-icon">⚖️</div><div><div class="ri-cat">Flight Compensation</div><h4>AirHelp</h4><p>Automatically claims compensation for delayed/cancelled flights. I've recovered $400+ with zero effort.</p></div><a href="https://airhelp.tpo.lu/W5fXJWaH" target="_blank" class="btn btn-primary btn-sm">Claim →</a></div>
-    <div class="ri" onclick="window.open('https://nordvpn.tpo.lu/3EEjmiyF','_blank')"><div class="ri-icon">🔐</div><div><div class="ri-cat">Digital Security</div><h4>NordVPN</h4><p>Essential for hostel WiFi and airport networks. $3.50/month on the 2-year plan.</p></div><a href="https://nordvpn.tpo.lu/3EEjmiyF" target="_blank" class="btn btn-primary btn-sm">Get VPN →</a></div>
+
+<!-- ══ GEAR CONTENT ════════════════════════════════════════ -->
+<div class="gear-content-wrap" id="gear-content">
+
+  <div class="gear-sec active" id="t-bags">
+    <div class="gear-sec-head">
+      <div><h2>Bags &amp; Packing</h2><p>Carry-on only travel is the single biggest upgrade you can make.</p></div>
+    </div>
+    <div class="gear-grid" id="gear-grid-bags"><div class="gear-loading">Loading…</div></div>
   </div>
-</div>
-<div class="gear-sec" id="t-health">
-  <h2 class="gear-sec-title">Health &amp; Safety</h2><p class="gear-sec-sub">The boring stuff that matters most.</p>
-  <div class="gear-grid">
-    <div class="gc"><div class="gc-top">🛡️<span class="gbadge bp">My Pick</span></div><div class="gc-body"><h3>SafetyWing Insurance</h3><div class="gc-price">~$42/month</div><p>Best value for long-term travel. Subscribe monthly, cancel anytime. Medical + emergency evacuation covered.</p><div class="gc-foot"><span class="stars">★★★★☆</span><a class="gl" href="https://safetywing.com" target="_blank">Get SafetyWing →</a></div></div></div>
-    <div class="gc"><div class="gc-top">⚖️<span class="gbadge bp">Free to check</span></div><div class="gc-body"><h3>AirHelp Compensation</h3><div class="gc-price">Free to check</div><p>Budget airlines delay constantly. Claim automatic compensation — I've recovered $400 total across two claims.</p><div class="gc-foot"><span class="stars">★★★★★</span><a class="gl" href="https://airhelp.tpo.lu/W5fXJWaH" target="_blank">Check flights →</a></div></div></div>
-    <div class="gc"><div class="gc-top">💧<span class="gbadge bb">Budget</span></div><div class="gc-body"><h3>Sawyer Squeeze Filter</h3><div class="gc-price">~$30</div><p>Filter tap water anywhere. Paid for itself in 3 days of not buying plastic bottles in Thailand.</p><div class="gc-foot"><span class="stars">★★★★★</span><a class="gl" href="https://www.amazon.com" target="_blank">Shop Amazon →</a></div></div></div>
-    <div class="gc"><div class="gc-top">💊</div><div class="gc-body"><h3>Custom First Aid Kit</h3><div class="gc-price">~$20 self-built</div><p>Ibuprofen, blister plasters, rehydration sachets, antihistamine, imodium. Build your own, skip the overpriced sets.</p><div class="gc-foot"><span class="stars">★★★★★</span><a class="gl" href="#">See my list →</a></div></div></div>
+
+  <div class="gear-sec" id="t-tech">
+    <div class="gear-sec-head">
+      <div><h2>Tech &amp; Electronics</h2><p>Under 1.5kg of tech — everything you need, nothing you don't.</p></div>
+    </div>
+    <div class="gear-grid" id="gear-grid-tech"><div class="gear-loading">Loading…</div></div>
   </div>
-</div>
-<div class="gear-sec" id="t-list">
-  <h2 class="gear-sec-title">Full Packing List</h2><p class="gear-sec-sub">Everything I pack for 3 weeks to 3 months — carry-on only, always.</p>
-  <table class="pack-table">
-    <thead><tr><th>Item</th><th>Category</th><th>Qty</th><th>Link</th></tr></thead>
-    <tbody>
-      <tr><td>Osprey Farpoint 40</td><td>Bags</td><td class="pack-ck">✔ 1</td><td><a class="pack-lk" href="https://www.rei.com" target="_blank">REI →</a></td></tr>
-      <tr><td>Tom Bihn Daylight daypack</td><td>Bags</td><td class="pack-ck">✔ 1</td><td><a class="pack-lk" href="https://www.tombihn.com" target="_blank">Tom Bihn →</a></td></tr>
-      <tr><td>Eagle Creek packing cubes (x3)</td><td>Bags</td><td class="pack-ck">✔ 1 set</td><td><a class="pack-lk" href="https://www.amazon.com" target="_blank">Amazon →</a></td></tr>
-      <tr><td>Pacsafe hidden waist wallet</td><td>Security</td><td class="pack-ck">✔ 1</td><td><a class="pack-lk" href="https://www.amazon.com" target="_blank">Amazon →</a></td></tr>
-      <tr><td>Merino wool t-shirts</td><td>Clothing</td><td class="pack-ck">✔ 3</td><td><a class="pack-lk" href="#">Uniqlo →</a></td></tr>
-      <tr><td>Lightweight trousers</td><td>Clothing</td><td class="pack-ck">✔ 2</td><td><a class="pack-lk" href="https://www.amazon.com" target="_blank">Amazon →</a></td></tr>
-      <tr><td>Packable down jacket</td><td>Clothing</td><td class="pack-ck">✔ 1</td><td><a class="pack-lk" href="https://www.amazon.com" target="_blank">Amazon →</a></td></tr>
-      <tr><td>Anker 65W nano charger</td><td>Tech</td><td class="pack-ck">✔ 1</td><td><a class="pack-lk" href="https://www.amazon.com" target="_blank">Amazon →</a></td></tr>
-      <tr><td>Anker PowerCore 10000</td><td>Tech</td><td class="pack-ck">✔ 1</td><td><a class="pack-lk" href="https://www.amazon.com" target="_blank">Amazon →</a></td></tr>
-      <tr><td>Airalo eSIM</td><td>Tech</td><td class="pack-ck">✔ App</td><td><a class="pack-lk" href="https://airalo.tpo.lu/fCHtQrfe" target="_blank">Airalo →</a></td></tr>
-      <tr><td>NordVPN</td><td>Tech</td><td class="pack-ck">✔ App</td><td><a class="pack-lk" href="https://nordvpn.tpo.lu/3EEjmiyF" target="_blank">NordVPN →</a></td></tr>
-      <tr><td>Sony WH-1000XM5</td><td>Tech</td><td class="pack-ck">✔ 1</td><td><a class="pack-lk" href="https://www.amazon.com" target="_blank">Amazon →</a></td></tr>
-      <tr><td>Sawyer Squeeze filter</td><td>Health</td><td class="pack-ck">✔ 1</td><td><a class="pack-lk" href="https://www.amazon.com" target="_blank">Amazon →</a></td></tr>
-      <tr><td>SafetyWing insurance</td><td>Health</td><td class="pack-ck">✔ Sub</td><td><a class="pack-lk" href="https://safetywing.com" target="_blank">SafetyWing →</a></td></tr>
-      <tr><td>AirHelp account</td><td>Safety</td><td class="pack-ck">✔ App</td><td><a class="pack-lk" href="https://airhelp.tpo.lu/W5fXJWaH" target="_blank">AirHelp →</a></td></tr>
-      <tr><td>Kiwi.com flights</td><td>Booking</td><td class="pack-ck">✔ App</td><td><a class="pack-lk" href="https://kiwi.tpo.lu/x91Fgm03" target="_blank">Kiwi.com →</a></td></tr>
-      <tr><td>Trip.com stays</td><td>Booking</td><td class="pack-ck">✔ App</td><td><a class="pack-lk" href="https://www.trip.com/t/D7h96HY9wT2" target="_blank">Trip.com →</a></td></tr>
-      <tr><td>Klook activities</td><td>Booking</td><td class="pack-ck">✔ App</td><td><a class="pack-lk" href="https://klook.tpo.lu/xh2cAmGk" target="_blank">Klook →</a></td></tr>
-      <tr><td>Matador FlatPak toiletry</td><td>Toiletries</td><td class="pack-ck">✔ 1</td><td><a class="pack-lk" href="https://www.rei.com" target="_blank">REI →</a></td></tr>
-      <tr><td>Padlock (hostel lockers)</td><td>Security</td><td class="pack-ck">✔ 1</td><td><a class="pack-lk" href="https://www.amazon.com" target="_blank">Amazon →</a></td></tr>
-    </tbody>
-  </table>
-</div>
-</div>
-<div class="social-footer">
-  <p class="social-footer-label">Follow Brandon on</p>
-  <div class="social-links">
-    <a href="YOUR_INSTAGRAM_URL" target="_blank" rel="noopener" class="social-link instagram" title="Instagram" aria-label="Follow on Instagram">
-      <span class="sicon">📸</span><span>Instagram</span>
-    </a>
-    <a href="YOUR_YOUTUBE_URL" target="_blank" rel="noopener" class="social-link youtube" title="YouTube" aria-label="Subscribe on YouTube">
-      <span class="sicon">▶</span><span>YouTube</span>
-    </a>
-    <a href="YOUR_TIKTOK_URL" target="_blank" rel="noopener" class="social-link tiktok" title="TikTok" aria-label="Follow on TikTok">
-      <span class="sicon">🎵</span><span>TikTok</span>
-    </a>
-    <a href="YOUR_TWITTER_URL" target="_blank" rel="noopener" class="social-link twitter" title="Twitter / X" aria-label="Follow on Twitter">
-      <span class="sicon">𝕏</span><span>Twitter / X</span>
-    </a>
-    <a href="YOUR_PINTEREST_URL" target="_blank" rel="noopener" class="social-link pinterest" title="Pinterest" aria-label="Follow on Pinterest">
-      <span class="sicon">📌</span><span>Pinterest</span>
-    </a>
-    <a href="YOUR_FACEBOOK_URL" target="_blank" rel="noopener" class="social-link facebook" title="Facebook" aria-label="Follow on Facebook">
-      <span class="sicon">f</span><span>Facebook</span>
-    </a>
+
+  <div class="gear-sec" id="t-booking">
+    <div class="gear-sec-head">
+      <div><h2>Booking Tools</h2><p>The exact platforms I use to find deals every trip.</p></div>
+    </div>
+    <div class="res-list" id="gear-grid-booking"><div class="gear-loading">Loading…</div></div>
   </div>
-  <p class="social-footer-tagline">
-    Real budget travel content every week. 🌍 Follow along for deals, guides &amp; honest tips.<br>
-    <a href="mailto:hello@wandercheap.com">hello@wandercheap.com</a>
-  </p>
+
+  <div class="gear-sec" id="t-health">
+    <div class="gear-sec-head">
+      <div><h2>Health &amp; Safety</h2><p>The boring stuff that matters most when you're far from home.</p></div>
+    </div>
+    <div class="gear-grid" id="gear-grid-health"><div class="gear-loading">Loading…</div></div>
+  </div>
+
+  <div class="gear-sec" id="t-insurance">
+    <div class="gear-sec-head">
+      <div><h2>Insurance &amp; Money</h2><p>Never travel without coverage. These are the services I trust.</p></div>
+    </div>
+    <div class="gear-grid" id="gear-grid-insurance"><div class="gear-loading">Loading…</div></div>
+  </div>
+
+  <div class="gear-sec" id="t-list">
+    <div class="gear-sec-head">
+      <div><h2>Full Packing List</h2><p>Everything I pack for 3 weeks to 3 months — carry-on only, every time.</p></div>
+    </div>
+    <table class="pack-table">
+      <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Rating</th><th>Link</th></tr></thead>
+      <tbody id="gear-grid-list"><tr><td colspan="5" class="gear-loading">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
 </div>
-<footer><div><div class="footer-logo">Wander<span>Cheap</span></div><p>Honest budget travel since 2019.</p></div><div><h4>Navigate</h4><ul><li onclick="location.href='/'">Home</li><li onclick="location.href='/blog'">Blog</li><li onclick="location.href='/about'">About</li></ul></div><div></div><div></div></footer>
-<div class="footer-bottom">© 2025 WanderCheap · <a href="#">Disclosure</a> · <a href="/search">Search</a></div>
+
+<!-- ══ CURRENCY CONVERTER ══════════════════════════════════ -->
+<div class="section" style="padding-top:0;padding-bottom:4rem">
+  <div class="section-head">
+    <h2>Currency <em>Converter</em></h2>
+    <span style="font-size:.78rem;color:var(--smoke)">Live travel exchange rates</span>
+  </div>
+  <div id="currency-widget" style="max-width:700px;margin:0 auto"></div>
+</div>
+
+</div><!-- /#main-content -->
+
+<footer class="site-footer" id="site-footer">
+
+  <!-- Newsletter strip -->
+  <div class="footer-nl">
+    <div class="footer-nl-text">
+      <h3>Get the best deals in your inbox</h3>
+      <p>Weekly budget guides, flight deals, and honest reviews. No spam — ever.</p>
+    </div>
+    <div class="footer-nl-form">
+      <input type="email" id="footer-email" placeholder="your@email.com">
+      <button onclick="subscribeNewsletter('footer')">Subscribe</button>
+    </div>
+  </div>
+
+  <!-- Main grid -->
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-logo">Wander<span>Cheap</span></div>
+      <p>Honest budget travel guides since 2019. Real costs, real experiences, zero fluff.</p>
+      <a class="footer-brand-email" href="mailto:hello@wandercheap.com">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span id="footer-email-display">hello@wandercheap.com</span>
+      </a>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li onclick="location.href='/destinations'">All Destinations</li>
+        <li onclick="location.href='/destinations'">Asia</li>
+        <li onclick="location.href='/destinations'">Europe</li>
+        <li onclick="location.href='/destinations'">Americas</li>
+        <li onclick="location.href='/destinations'">Caucasus</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Blog</h4>
+      <ul>
+        <li onclick="location.href='/blog'">All Posts</li>
+        <li onclick="location.href='/blog'">Budget Guides</li>
+        <li onclick="location.href='/blog'">Flight Deals</li>
+        <li onclick="location.href='/blog'">City Guides</li>
+        <li onclick="location.href='/gear'">Gear &amp; Resources</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <ul>
+        <li onclick="location.href='/about'">About</li>
+        <li onclick="location.href='/contact'">Contact</li>
+        <li onclick="location.href='/search'">Search</li>
+        <li onclick="location.href='/privacy'">Privacy &amp; Disclosure</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Social bar - populated by JS from API -->
+  <div class="footer-social" id="footer-social-bar" style="display:none">
+    <span class="footer-social-label">Follow along</span>
+    <div class="footer-social-links" id="footer-social-links"></div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-left">
+      &copy; <span id="footer-year">2025</span> WanderCheap &mdash; Budget travel for real people
+    </div>
+    <div class="footer-bottom-links">
+      <a href="/privacy">Privacy &amp; Disclosure</a>
+      <a href="/sitemap.xml">Sitemap</a>
+      <a href="/about">About</a>
+    </div>
+  </div>
+
+</footer>
+
+<script>
+/* ── Footer social links from API ── */
+(async function initFooter() {
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+  try {
+    const res  = await fetch('/api/settings/public');
+    const s    = await res.json();  // flat object, no .settings wrapper
+
+    if (s.author_email) {
+      const el = document.getElementById('footer-email-display');
+      const lk = el?.closest('a');
+      if (el) el.textContent = s.author_email;
+      if (lk) lk.href = 'mailto:' + s.author_email;
+    }
+
+    const socials = [
+      { key: 'social_instagram', label: 'Instagram', icon: '<path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>' },
+      { key: 'social_youtube',   label: 'YouTube',   icon: '<path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/>' },
+      { key: 'social_tiktok',    label: 'TikTok',    icon: '<path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/>' },
+      { key: 'social_twitter',   label: 'X / Twitter', icon: '<path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>' },
+      { key: 'social_pinterest', label: 'Pinterest', icon: '<path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.17 1.22-5.17s-.31-.63-.31-1.56c0-1.46.85-2.55 1.9-2.55.9 0 1.33.67 1.33 1.48 0 .9-.58 2.26-.87 3.51-.25 1.05.52 1.9 1.54 1.9 1.84 0 3.08-2.37 3.08-5.17 0-2.14-1.44-3.63-3.5-3.63-2.39 0-3.79 1.79-3.79 3.64 0 .72.28 1.49.62 1.91.07.08.08.15.06.24-.06.26-.2.84-.23.95-.04.15-.13.18-.3.11-1.13-.53-1.83-2.18-1.83-3.51 0-2.85 2.07-5.47 5.97-5.47 3.13 0 5.57 2.23 5.57 5.21 0 3.11-1.96 5.61-4.67 5.61-.91 0-1.77-.47-2.06-1.03l-.56 2.09c-.2.78-.75 1.75-1.12 2.34.85.26 1.74.4 2.67.4 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>'},
+      { key: 'social_facebook',  label: 'Facebook',  icon: '<path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>' },
+    ];
+
+    const active = socials.filter(s2 => s[s2.key] && s[s2.key].startsWith('http'));
+    if (active.length > 0) {
+      const bar   = document.getElementById('footer-social-bar');
+      const links = document.getElementById('footer-social-links');
+      if (bar && links) {
+        links.innerHTML = active.map(s2 => `
+          <a href="${s[s2.key]}" target="_blank" rel="noopener" class="footer-social-link" aria-label="${s2.label}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${s2.icon}</svg>
+            ${s2.label}
+          </a>`).join('');
+        bar.style.display = 'flex';
+      }
+    }
+  } catch(e) {}
+})();
+</script>
+<script src="/static/js/i18n.js"></script>
 <script src="/static/js/main.js"></script>
+<script src="/static/js/currency.js"></script>
 <script src="/static/js/api.js"></script>
 
 <div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#012A4A;color:rgba(255,255,255,.85);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;z-index:800;flex-wrap:wrap;border-top:2px solid #FFD166">
@@ -169,4 +264,230 @@ function acceptCookies() {
   document.getElementById('cookie-banner').style.display = 'none';
 }
 </script>
-</body></html>
+
+<script>
+const API_BASE_GEAR = window.location.origin;
+
+function renderMedia(url, emoji, cls) {
+  if (!url) return '<div class="' + cls + '">' + (emoji||'\u2708') + '</div>';
+  const isVideo = /\.(mp4|webm|mov)$/i.test(url) || url.includes('video');
+  if (isVideo) {
+    return '<video autoplay muted loop playsinline src="' + escH(url) + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0"></video><div style="position:absolute;inset:0;z-index:1"></div>';
+  }
+  return '<img src="' + escH(url) + '" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><div class="' + cls + '" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:3.5rem">' + (emoji||'\u2708') + '</div>';
+}
+
+function escH(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderGearCard(g) {
+  const stars = '★'.repeat(Math.round(g.rating||4)) + '☆'.repeat(5-Math.round(g.rating||4));
+  const badge = g.badge ? `<span class="gbadge ${g.badge_class||'bb'}">${escH(g.badge)}</span>` : '';
+  return `<div class="gc">
+    <div class="gc-top" style="position:relative">${renderMedia(g.image_url, g.emoji, \'gear-emoji-fallback\')}${badge}</div>
+    <div class="gc-body">
+      <h3>${escH(g.name)}</h3>
+      <div class="gc-price">${escH(g.price_range||'')}</div>
+      <p>${escH(g.description||'')}</p>
+      <div class="gc-foot">
+        <span class="stars">${stars}</span>
+        ${g.affiliate_url ? `<a class="gl" href="${escH(g.affiliate_url)}" target="_blank" rel="noopener">Shop ${escH(g.affiliate_partner||'')} →</a>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderBookingRow(g) {
+  return `<div class="ri" onclick="window.open('${escH(g.affiliate_url||'')}','_blank')">
+    <div class="ri-icon">${g.emoji||'🔗'}</div>
+    <div>
+      <div class="ri-cat">${escH(g.category||'')}</div>
+      <h4>${escH(g.name)}</h4>
+      <p>${escH(g.description||'')}</p>
+    </div>
+    ${g.affiliate_url ? `<a href="${escH(g.affiliate_url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" onclick="event.stopPropagation()">Visit →</a>` : ''}
+  </div>`;
+}
+
+function renderPackRow(g) {
+  const stars = '★'.repeat(Math.round(g.rating||4));
+  return `<tr>
+    <td>${g.emoji||''} <strong>${escH(g.name)}</strong></td>
+    <td>${escH(g.category||'')}</td>
+    <td class="pack-ck">${stars}</td>
+    <td>${g.affiliate_url ? `<a class="pack-lk" href="${escH(g.affiliate_url)}" target="_blank" rel="noopener">Shop →</a>` : '—'}</td>
+  </tr>`;
+}
+
+async function loadGear() {
+  try {
+    const res  = await fetch(`${API_BASE_GEAR}/api/settings/gear`);
+    const data = await res.json();
+    const gear = data.gear || {};
+
+    ['bags','tech','health'].forEach(cat => {
+      const el = document.getElementById('gear-grid-' + cat);
+      if (!el) return;
+      const items = gear[cat] || [];
+      el.innerHTML = items.length
+        ? items.map(renderGearCard).join('')
+        : '<p style="color:var(--smoke);padding:1rem">No items yet.</p>';
+    });
+
+    const booking = document.getElementById('gear-grid-booking');
+    if (booking) {
+      const items = gear['booking'] || [];
+      booking.innerHTML = items.length
+        ? items.map(renderBookingRow).join('')
+        : '<p style="color:var(--smoke);padding:1rem">No items yet.</p>';
+    }
+
+    const list = document.getElementById('gear-grid-list');
+    if (list) {
+      const all = Object.values(gear).flat();
+      list.innerHTML = all.length
+        ? all.map(renderPackRow).join('')
+        : '<tr><td colspan="4" style="padding:1rem;color:var(--smoke)">No items yet.</td></tr>';
+    }
+  } catch(e) {
+    console.error('Gear load failed:', e);
+    document.querySelectorAll('[id^="gear-grid-"]').forEach(el => {
+      el.innerHTML = '<p style="color:var(--smoke);padding:1rem">Could not load items.</p>';
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadGear);
+</script>
+<script src="/static/js/widgets.js"></script>
+
+
+<div class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</div>
+
+<script src="/static/js/i18n.js"></script>
+<script src="/static/js/main.js"></script>
+<script src="/static/js/currency.js"></script>
+<script src="/static/js/api.js"></script>
+<script src="/static/js/widgets.js"></script>
+<script>
+/* ══ GEAR PAGE — Dynamic loader ══════════════════════════ */
+const API_BASE_GEAR = window.location.origin;
+
+function escH(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderMedia(url, emoji, cls) {
+  if (!url) return `<div class="${cls}">${emoji||'📦'}</div>`;
+  const isVideo = /\.(mp4|webm|mov)$/i.test(url);
+  if (isVideo) return `<video autoplay muted loop playsinline src="${escH(url)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`;
+  return `<img src="${escH(url)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">`;
+}
+
+function renderGearCard(g) {
+  const stars = '★'.repeat(Math.min(5,Math.round(g.rating||4))) + '☆'.repeat(5-Math.min(5,Math.round(g.rating||4)));
+  const badge = g.badge ? `<span class="gbadge ${g.badge_class||'bb'}">${escH(g.badge)}</span>` : '';
+  const link  = g.affiliate_url
+    ? `<a class="gc-btn" href="${escH(g.affiliate_url)}" target="_blank" rel="noopener">${escH(g.affiliate_partner||'Shop')} →</a>`
+    : '';
+  return `<div class="gc">
+    <div class="gc-top" style="position:relative">
+      ${renderMedia(g.image_url, g.emoji||'📦', 'gear-emoji-fallback')}
+      ${badge}
+    </div>
+    <div class="gc-body">
+      <h3>${escH(g.name)}</h3>
+      <div class="gc-price">${escH(g.price_range||'')}</div>
+      <p>${escH(g.description||'')}</p>
+      <div class="gc-foot">
+        <span class="stars">${stars}</span>
+        ${link}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderBookingCard(g) {
+  return `<div class="ri" onclick="${g.affiliate_url ? `window.open('${escH(g.affiliate_url)}','_blank')` : ''}">
+    <div class="ri-icon">${g.emoji||'🔗'}</div>
+    <div class="ri-body">
+      <div class="ri-cat">${escH(g.category||'')}</div>
+      <h4>${escH(g.name)}</h4>
+      <p>${escH(g.description||'')}</p>
+    </div>
+    ${g.affiliate_url ? `<a href="${escH(g.affiliate_url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" onclick="event.stopPropagation()">Visit →</a>` : ''}
+  </div>`;
+}
+
+function renderPackRow(g) {
+  const stars = '★'.repeat(Math.min(5,Math.round(g.rating||4)));
+  return `<tr>
+    <td>${g.emoji||''} <strong>${escH(g.name)}</strong></td>
+    <td><span style="font-size:.72rem;background:var(--cloud);padding:2px 8px;border-radius:10px">${escH(g.category||'')}</span></td>
+    <td style="color:var(--ocean);font-weight:600">${escH(g.price_range||'—')}</td>
+    <td style="color:var(--sun)">${stars}</td>
+    <td>${g.affiliate_url ? `<a href="${escH(g.affiliate_url)}" target="_blank" rel="noopener" style="color:var(--ocean);font-size:.78rem">Shop →</a>` : '—'}</td>
+  </tr>`;
+}
+
+async function loadGear() {
+  try {
+    const res  = await fetch(`${API_BASE_GEAR}/api/settings/gear`);
+    const data = await res.json();
+    const gear = data.gear || {};
+    let totalCount = 0;
+
+    // Render card-style categories
+    ['bags','tech','health','insurance'].forEach(cat => {
+      const el = document.getElementById('gear-grid-' + cat);
+      if (!el) return;
+      const items = gear[cat] || [];
+      totalCount += items.length;
+      el.innerHTML = items.length
+        ? items.map(renderGearCard).join('')
+        : `<p class="gear-empty">No ${cat} items yet — add them in your admin dashboard.</p>`;
+    });
+
+    // Render booking as resource list
+    const bookingEl = document.getElementById('gear-grid-booking');
+    if (bookingEl) {
+      const items = gear['booking'] || [];
+      totalCount += items.length;
+      bookingEl.innerHTML = items.length
+        ? items.map(renderBookingCard).join('')
+        : '<p class="gear-empty">No booking tools yet.</p>';
+    }
+
+    // Full list tab — all categories
+    const listEl = document.getElementById('gear-grid-list');
+    if (listEl) {
+      const allItems = Object.values(gear).flat();
+      listEl.innerHTML = allItems.length
+        ? allItems.map(renderPackRow).join('')
+        : '<tr><td colspan="5" class="gear-empty">No items yet.</td></tr>';
+    }
+
+    // Update count in hero
+    const countEl = document.getElementById('gear-total-count');
+    if (countEl && totalCount > 0) countEl.textContent = totalCount;
+
+  } catch(e) {
+    console.error('Gear load failed:', e);
+    document.querySelectorAll('[id^="gear-grid-"]').forEach(el => {
+      el.innerHTML = '<p class="gear-empty">Could not load items. Is the server running?</p>';
+    });
+  }
+}
+
+function showGearTab(cat, btn) {
+  document.querySelectorAll('.gear-sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.gear-tab').forEach(b => b.classList.remove('active'));
+  const sec = document.getElementById('t-' + cat);
+  if (sec) sec.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadGear();
+  CurrencyConverter.init('currency-widget');
+});
+</script>
+</body>
+</html>

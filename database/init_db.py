@@ -19,11 +19,11 @@ def init_db(reset=False):
     conn.row_factory = sqlite3.Row
 
     print("📦 Applying schema…")
-    with open(SCHEMA) as f:
+    with open(SCHEMA, encoding='utf-8') as f:
         conn.executescript(f.read())
 
     print("🌱 Seeding data…")
-    with open(SEED) as f:
+    with open(SEED, encoding='utf-8') as f:
         conn.executescript(f.read())
 
     conn.commit()

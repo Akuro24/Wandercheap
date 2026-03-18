@@ -24,6 +24,8 @@ CREATE TABLE IF NOT EXISTS posts (
     daily_budget TEXT,                             -- e.g. "$30/day"
     published    INTEGER NOT NULL DEFAULT 1,       -- 0=draft, 1=live
     featured     INTEGER NOT NULL DEFAULT 0,
+    thumbnail_url TEXT    NOT NULL DEFAULT '',          -- URL or /static/uploads/posts/filename
+    cover_video   TEXT    NOT NULL DEFAULT '',          -- optional short video URL
     views        INTEGER NOT NULL DEFAULT 0,
     created_at   TEXT    NOT NULL DEFAULT (datetime('now')),
     updated_at   TEXT    NOT NULL DEFAULT (datetime('now'))
@@ -41,6 +43,7 @@ CREATE TABLE IF NOT EXISTS destinations (
     budget_usd   INTEGER,                          -- numeric for sorting/filtering
     description  TEXT,
     guide_count  INTEGER DEFAULT 0,
+    image_url    TEXT    DEFAULT '',                   -- hero image for destination card
     featured     INTEGER DEFAULT 0,
     created_at   TEXT    NOT NULL DEFAULT (datetime('now'))
 );
@@ -108,6 +111,7 @@ CREATE TABLE IF NOT EXISTS gear_items (
     rating       REAL    DEFAULT 4.5,
     badge        TEXT,                             -- "My Pick"|"Budget"|"Premium"
     badge_class  TEXT,                             -- bp|bb|bpr
+    image_url    TEXT    DEFAULT '',                   -- product image URL
     sort_order   INTEGER DEFAULT 0,
     active       INTEGER DEFAULT 1
 );

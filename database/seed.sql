@@ -34,8 +34,8 @@ INSERT OR IGNORE INTO destinations(slug,name,country_code,region,emoji,daily_bud
     ('tanzania',      'Tanzania',       'TZ','africa',   '🇹🇿','~$50/day', 50,'Budget safari is possible. Zanzibar beaches included.',                      5,0);
 
 -- ── BLOG POSTS ────────────────────────────────────────
-INSERT OR IGNORE INTO posts(slug,title,subtitle,category,region,country,emoji,read_minutes,excerpt,daily_budget,featured) VALUES
-    ('thailand-on-30-dollars',    'Thailand on $30 a Day',                     'The Full Honest Breakdown',                      'budget', 'asia',     'Thailand', '🇹🇭', 8,  'Three weeks, every expense tracked — street food to island hopping.','$30/day',1),
+INSERT OR IGNORE INTO posts(slug,title,subtitle,category,region,country,emoji,read_minutes,excerpt,daily_budget,featured,thumbnail_url) VALUES
+    ('thailand-on-30-dollars',    'Thailand on $30 a Day',                     'The Full Honest Breakdown',                      'budget', 'asia',     'Thailand', '🇹🇭', 8,  'Three weeks, every expense tracked — street food to island hopping.','$30/day',1,''),
     ('how-i-find-200-flights',    'How I Find $200 Flights to Asia Every Time', 'Kiwi.com alerts, booking windows & routing tricks','flights','',         '',         '✈️',  6,  'The exact setup that saves me $100–300 on every long-haul booking.', NULL,     1),
     ('lisbon-under-55',           'Lisbon Under $55/Day',                      'Neighbourhoods, Hostels & Hidden Eats',           'city',   'europe',   'Portugal', '🇵🇹', 7,  'The cheapest way to do Lisbon properly — markets over restaurants.',  '$55/day',1),
     ('colombia-on-35',            'Colombia on $35 a Day',                     'Medellín, Coffee Region & Cartagena',             'budget', 'americas', 'Colombia', '🇨🇴', 10, 'Three destinations back-to-back without tourist-tax hotels.',         '$35/day',1),
